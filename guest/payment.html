@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment — AURUM Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/guest.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="room-listing.html">Rooms</a></li>
+      <li><a href="restaurant-menu.html">Dining</a></li>
+      <li><a href="login.html" class="btn-login">Sign In <i class="ri-arrow-right-up-line"></i></a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section class="booking-page">
+  <div class="page-header">
+    <h1>Payment</h1>
+    <p>Secure your booking with your preferred payment method</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 380px;gap:2rem;align-items:start">
+    <div>
+      <div class="card" style="margin-bottom:1.5rem">
+        <div class="card-header">
+          <span class="card-title">Booking Summary</span>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:center">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=100&h=80&fit=crop" alt="Presidential Suite" style="width:100px;height:80px;border-radius:8px;object-fit:cover;flex-shrink:0"/>
+          <div>
+            <h3 style="font-family:var(--font-head);font-size:.95rem;font-weight:700">Presidential Suite</h3>
+            <p style="font-size:.82rem;color:var(--text2)">20 Jun 2026 - 23 Jun 2026 &middot; 3 nights</p>
+            <p style="font-size:.82rem;color:var(--text2)">2 Guests &middot; Lagos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem">
+        <div class="card-header">
+          <span class="card-title">Select Payment Method</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.6rem">
+          <label style="display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:var(--surface2);border:2px solid var(--gold);border-radius:10px;cursor:pointer">
+            <input type="radio" name="payment" checked style="accent-color:var(--gold)"/>
+            <i class="ri-bank-card-line" style="font-size:1.3rem;color:var(--gold)"></i>
+            <div><strong style="font-size:.85rem">Card Payment</strong><span style="display:block;font-size:.75rem;color:var(--text3)">Visa, Mastercard, Verve</span></div>
+          </label>
+          <label style="display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:var(--surface2);border:2px solid var(--border);border-radius:10px;cursor:pointer">
+            <input type="radio" name="payment" style="accent-color:var(--gold)"/>
+            <i class="ri-bank-line" style="font-size:1.3rem;color:var(--text3)"></i>
+            <div><strong style="font-size:.85rem">Bank Transfer</strong><span style="display:block;font-size:.75rem;color:var(--text3)">Pay directly from your bank</span></div>
+          </label>
+          <label style="display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:var(--surface2);border:2px solid var(--border);border-radius:10px;cursor:pointer">
+            <input type="radio" name="payment" style="accent-color:var(--gold)"/>
+            <i class="ri-smartphone-line" style="font-size:1.3rem;color:var(--text3)"></i>
+            <div><strong style="font-size:.85rem">USSD</strong><span style="display:block;font-size:.75rem;color:var(--text3)">Pay via USSD code</span></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem">
+        <div class="card-header">
+          <span class="card-title">Card Details</span>
+        </div>
+        <div class="form-group">
+          <label>Card Number</label>
+          <div class="input-wrap"><i class="ri-bank-card-line"></i><input type="text" placeholder="1234 5678 9012 3456"/></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-group">
+            <label>Expiry Date</label>
+            <div class="input-wrap"><i class="ri-calendar-line"></i><input type="text" placeholder="MM/YY"/></div>
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <div class="input-wrap"><i class="ri-lock-line"></i><input type="text" placeholder="123"/></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary full-w btn-lg" onclick="window.location.href='booking-confirmation.html'">Pay &#8358;849,250 <i class="ri-lock-line"></i><span class="btn-shine"></span></button>
+    </div>
+
+    <div>
+      <div class="card" style="position:sticky;top:calc(var(--nav-h) + 1rem)">
+        <div class="card-header">
+          <span class="card-title">Price Breakdown</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.7rem;font-size:.85rem">
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Room Charges (3 nights)</span><strong>&#8358;750,000</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Airport Transfer</span><strong>&#8358;15,000</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Spa Access</span><strong>&#8358;25,000</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">VAT (7.5%)</span><strong>&#8358;59,250</strong></div>
+          <hr style="border:none;border-top:1px solid var(--border)"/>
+          <div style="display:flex;justify-content:space-between;font-size:1rem"><span style="font-weight:700">Total</span><strong style="font-family:var(--font-head);color:var(--gold);font-size:1.3rem">&#8358;849,250</strong></div>
+        </div>
+        <p style="font-size:.75rem;color:var(--text3);margin-top:1rem;display:flex;align-items:center;gap:.4rem"><i class="ri-shield-check-line" style="color:var(--success)"></i> Secured by 256-bit SSL encryption</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark"><span class="logo-diamond"></span></div>
+        <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+      </a>
+      <p>Where luxury meets tomorrow. AURUM Hotels — Nigeria's premier five-star hospitality brand since 2004.</p>
+      <div class="footer-portals">
+        <a href="room-listing.html"><i class="ri-hotel-bed-line"></i> Browse Rooms</a>
+        <a href="login.html"><i class="ri-calendar-check-line"></i> My Bookings</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Hotel</h5>
+      <ul><li><a href="room-listing.html">Rooms &amp; Suites</a></li><li><a href="restaurant-menu.html">Dining</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Reservations</h5>
+      <ul><li><a href="room-listing.html">Book Now</a></li><li><a href="login.html">My Bookings</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Account</h5>
+      <ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 AURUM Hotels Nigeria. All rights reserved.</p>
+    <p class="ft-mono">Luxury Hospitality &middot; Lagos &middot; Abuja &middot; Port Harcourt</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

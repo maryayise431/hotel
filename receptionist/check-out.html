@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check-Out — AURUM Hotels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info">
+        <i class="ri-user-3-line"></i>
+        Fatima K.
+        <span class="role-badge role-receptionist">Receptionist</span>
+      </span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-status.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="booking-creation.html" class="dash-menu-item"><i class="ri-add-circle-line"></i><span>New Booking</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="page-header">
+      <h1>Check-Out</h1>
+      <p>Process guest check-outs and settle outstanding charges</p>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem">
+      <div class="form-group" style="margin-bottom:0">
+        <label>Search Booking</label>
+        <div class="input-wrap">
+          <i class="ri-search-line"></i>
+          <input type="text" placeholder="Search by booking reference, guest name, or room number...">
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:2rem">
+      <div>
+        <div class="card" style="margin-bottom:2rem">
+          <div class="card-header">
+            <h3 class="card-title">Booking Summary</h3>
+            <span class="badge badge-pending">Pending</span>
+          </div>
+          <div class="grid-2">
+            <div><span style="font-family:var(--font-mono);font-size:.65rem;color:var(--text3);display:block">Guest</span><span style="font-weight:700">Segun Adegoke</span></div>
+            <div><span style="font-family:var(--font-mono);font-size:.65rem;color:var(--text3);display:block">Booking Ref</span><span style="font-weight:700">BRK-4427</span></div>
+            <div><span style="font-family:var(--font-mono);font-size:.65rem;color:var(--text3);display:block">Room</span><span style="font-weight:700">107 — Executive</span></div>
+            <div><span style="font-family:var(--font-mono);font-size:.65rem;color:var(--text3);display:block">Stay</span><span style="font-weight:700">08 Jun — 11 Jun (3 nights)</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Outstanding Charges Breakdown</h3>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.85rem">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Room Charges (3 nights)</span><span>&#8358;540,000</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Restaurant</span><span>&#8358;18,500</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Room Service</span><span>&#8358;12,000</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Mini Bar</span><span>&#8358;8,200</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Taxes & Fees</span><span>&#8358;108,000</span></div>
+            <hr style="border:none;border-top:1px solid var(--border)">
+            <div style="display:flex;justify-content:space-between;font-weight:700"><span>Total Charges</span><span>&#8358;686,700</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Amount Paid</span><span style="color:var(--success)">-&#8358;662,200</span></div>
+            <hr style="border:none;border-top:1px solid var(--border)">
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1rem"><span>Balance Due</span><span style="color:var(--error)">&#8358;24,500</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:2rem">
+          <div class="card-header">
+            <h3 class="card-title">Payment Status</h3>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.8rem">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="color:var(--text2)">Payment Method</span>
+              <span style="font-weight:700">Bank Transfer</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="color:var(--text2)">Deposit</span>
+              <span style="font-weight:700">&#8358;340,000</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="color:var(--text2)">Online Payment</span>
+              <span style="font-weight:700">&#8358;322,200</span>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border)">
+            <div class="form-group" style="margin-bottom:0">
+              <label>Settle Outstanding</label>
+              <div class="input-wrap">
+                <i class="ri-money-dollar-circle-line"></i>
+                <select>
+                  <option>Cash</option>
+                  <option>Card</option>
+                  <option>Bank Transfer</option>
+                  <option>POS</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary btn-block btn-lg" onclick="alert('Check-Out complete for Segun Adegoke, Room 107')"><span class="btn-shine"></span> <i class="ri-logout-box-line"></i> Complete Check-Out</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

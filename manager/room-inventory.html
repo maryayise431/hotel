@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room Inventory — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.floor-filters { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+.floor-filter { padding:.4rem 1rem; border:1.5px solid var(--border); border-radius:8px; font-family:var(--font-head); font-size:.78rem; font-weight:600; color:var(--text2); background:transparent; cursor:pointer; transition:all var(--dur); }
+.floor-filter:hover { border-color:var(--gold); color:var(--gold); }
+.floor-filter.active { background:var(--gold); color:#fff; border-color:var(--gold); }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info">
+        <i class="ri-user-3-line"></i>
+        Amara M.
+        <span class="role-badge role-manager">Manager</span>
+      </span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="dash-section-header">
+      <h2 class="dash-section-title" style="font-size:1.3rem">Room Inventory</h2>
+    </div>
+
+    <div class="floor-filters">
+      <button class="floor-filter active" data-floor="all">All Floors</button>
+      <button class="floor-filter" data-floor="1">1st Floor</button>
+      <button class="floor-filter" data-floor="2">2nd Floor</button>
+      <button class="floor-filter" data-floor="3">3rd Floor</button>
+    </div>
+
+    <div class="dash-room-grid" id="roomGrid">
+      <div class="dash-room-card" data-floor="1"><div class="dash-room-num">101</div><div class="dash-room-type">Standard Single</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 10</div></div>
+      <div class="dash-room-card" data-floor="1"><div class="dash-room-num">102</div><div class="dash-room-type">Standard Single</div><span class="badge badge-available dash-room-status">Available</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 11</div></div>
+      <div class="dash-room-card" data-floor="1"><div class="dash-room-num">103</div><div class="dash-room-type">Standard Double</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 9</div></div>
+      <div class="dash-room-card" data-floor="1"><div class="dash-room-num">104</div><div class="dash-room-type">Standard Double</div><span class="badge badge-available dash-room-status">Available</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 11</div></div>
+      <div class="dash-room-card" data-floor="1"><div class="dash-room-num">105</div><div class="dash-room-type">Standard Single</div><span class="badge badge-reserved dash-room-status">Reserved</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 10</div></div>
+      <div class="dash-room-card" data-floor="1"><div class="dash-room-num">106</div><div class="dash-room-type">Deluxe Single</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 8</div></div>
+      <div class="dash-room-card" data-floor="2"><div class="dash-room-num">107</div><div class="dash-room-type">Deluxe Single</div><span class="badge badge-available dash-room-status">Available</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 11</div></div>
+      <div class="dash-room-card" data-floor="2"><div class="dash-room-num">108</div><div class="dash-room-type">Deluxe Double</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 9</div></div>
+      <div class="dash-room-card" data-floor="2"><div class="dash-room-num">109</div><div class="dash-room-type">Deluxe Double</div><span class="badge badge-available dash-room-status">Available</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 11</div></div>
+      <div class="dash-room-card" data-floor="2"><div class="dash-room-num">110</div><div class="dash-room-type">Standard Double</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Needs Attention</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 7</div></div>
+      <div class="dash-room-card" data-floor="2"><div class="dash-room-num">111</div><div class="dash-room-type">Standard Single</div><span class="badge badge-available dash-room-status">Available</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 10</div></div>
+      <div class="dash-room-card" data-floor="2"><div class="dash-room-num">112</div><div class="dash-room-type">Deluxe Double</div><span class="badge badge-maintenance dash-room-status">Maintenance</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Out of Order</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 5</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">113</div><div class="dash-room-type">Executive Suite</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 10</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">114</div><div class="dash-room-type">Executive Suite</div><span class="badge badge-available dash-room-status">Available</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 11</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">115</div><div class="dash-room-type">Deluxe Double</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 9</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">116</div><div class="dash-room-type">Standard Double</div><span class="badge badge-available dash-room-status">Available</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 11</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">117</div><div class="dash-room-type">Deluxe Single</div><span class="badge badge-reserved dash-room-status">Reserved</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">In Progress</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 10</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">118</div><div class="dash-room-type">Executive Suite</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 8</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">119</div><div class="dash-room-type">Deluxe Double</div><span class="badge badge-available dash-room-status">Available</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 11</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">120</div><div class="dash-room-type">Standard Single</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Needs Attention</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 6</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">121</div><div class="dash-room-type">Presidential Suite</div><span class="badge badge-maintenance dash-room-status">Maintenance</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Out of Order</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 4</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">122</div><div class="dash-room-type">Presidential Suite</div><span class="badge badge-reserved dash-room-status">Reserved</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 11</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">123</div><div class="dash-room-type">Deluxe Single</div><span class="badge badge-available dash-room-status">Available</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 11</div></div>
+      <div class="dash-room-card" data-floor="3"><div class="dash-room-num">124</div><div class="dash-room-type">Standard Double</div><span class="badge badge-occupied dash-room-status">Occupied</span><div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">Clean</div><div style="font-size:.6rem;color:var(--text3)">Last: Jun 10</div></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+(function(){
+  var filters=document.querySelectorAll('.floor-filter');
+  var rooms=document.querySelectorAll('.dash-room-card');
+  filters.forEach(function(f){
+    f.addEventListener('click',function(){
+      filters.forEach(function(x){x.classList.remove('active')});
+      this.classList.add('active');
+      var floor=this.getAttribute('data-floor');
+      rooms.forEach(function(r){
+        if(floor==='all'||r.getAttribute('data-floor')===floor){
+          r.style.display='';
+        } else {
+          r.style.display='none';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

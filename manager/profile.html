@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Amara O.<span class="role-badge role-manager">Manager</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+    <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item active"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="page-header">
+      <h1>My Profile</h1>
+      <p>Manage your personal information and preferences</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start">
+      <div class="card" style="text-align:center">
+        <div class="profile-avatar" style="margin:0 auto 1rem">
+          <span style="font-size:2.5rem;color:var(--gold)">AO</span>
+        </div>
+        <h3 class="profile-name">Amara Obi</h3>
+        <p class="profile-email">amara.obi@aurum.ng</p>
+        <span class="badge badge-checked_in" style="margin-top:.5rem">Senior Manager</span>
+        <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0">
+        <div style="font-size:.82rem;color:var(--text2);line-height:1.8">
+          <div><strong style="color:var(--text)">4</strong> Years at AURUM</div>
+          <div><strong style="color:var(--text)">Lagos</strong> Branch</div>
+          <div><strong style="color:var(--text)">Joined</strong> Jan 2022</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:1.5rem">
+          <div class="card-header">
+            <span class="card-title">Personal Information</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <div class="input-wrap"><i class="ri-user-line"></i><input type="text" value="Amara"/></div>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <div class="input-wrap"><i class="ri-user-line"></i><input type="text" value="Obi"/></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-wrap"><i class="ri-mail-line"></i><input type="email" value="amara.obi@aurum.ng"/></div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <div class="input-wrap"><i class="ri-phone-line"></i><input type="tel" value="+234 800 123 4567"/></div>
+          </div>
+          <button class="btn-primary" onclick="alert('Profile updated!');return false">Save Changes <span class="btn-shine"></span></button>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem">
+          <div class="card-header">
+            <span class="card-title">Change Password</span>
+          </div>
+          <div class="form-group">
+            <label>Current Password</label>
+            <div class="input-wrap"><i class="ri-lock-line"></i><input type="password" placeholder="Enter current password"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>New Password</label>
+              <div class="input-wrap"><i class="ri-lock-line"></i><input type="password" placeholder="Min. 8 characters"/></div>
+            </div>
+            <div class="form-group">
+              <label>Confirm New Password</label>
+              <div class="input-wrap"><i class="ri-lock-2-line"></i><input type="password" placeholder="Repeat password"/></div>
+            </div>
+          </div>
+          <button class="btn-outline" onclick="alert('Password changed!');return false">Update Password</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Preferences</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.6rem">
+            <label style="display:flex;align-items:center;gap:.6rem;cursor:pointer">
+              <input type="checkbox" checked style="accent-color:var(--gold)"/>
+              <span style="font-size:.85rem">Receive booking notifications</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:.6rem;cursor:pointer">
+              <input type="checkbox" checked style="accent-color:var(--gold)"/>
+              <span style="font-size:.85rem">Email reports summary (weekly)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:.6rem;cursor:pointer">
+              <input type="checkbox" style="accent-color:var(--gold)"/>
+              <span style="font-size:.85rem">SMS for urgent alerts</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

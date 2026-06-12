@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Rooms — AURUM Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="room-listing.html">Rooms</a></li>
+      <li><a href="restaurant-menu.html">Dining</a></li>
+      <li><a href="login.html" class="btn-login">Sign In <i class="ri-arrow-right-up-line"></i></a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section style="padding:calc(var(--nav-h) + 3rem) clamp(1rem,4vw,3rem) 3rem;max-width:1280px;margin:0 auto">
+  <div class="page-header">
+    <h1>Search Rooms</h1>
+    <p>Find your perfect stay across our Lagos, Abuja, and Port Harcourt locations</p>
+  </div>
+
+  <div class="card" style="margin-bottom:2rem">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem">
+      <div class="form-group">
+        <label>Check-in</label>
+        <div class="input-wrap">
+          <i class="ri-calendar-line"></i>
+          <input type="date" value="2026-06-20"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Check-out</label>
+        <div class="input-wrap">
+          <i class="ri-calendar-line"></i>
+          <input type="date" value="2026-06-23"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Guests</label>
+        <div class="input-wrap">
+          <i class="ri-user-line"></i>
+          <select>
+            <option>1 Guest</option>
+            <option selected>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5+ Guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Room Type</label>
+        <div class="input-wrap">
+          <i class="ri-hotel-bed-line"></i>
+          <select>
+            <option>All Types</option>
+            <option>Standard Room</option>
+            <option>Deluxe Room</option>
+            <option>Executive Room</option>
+            <option>Family Suite</option>
+            <option>Presidential Suite</option>
+            <option>Penthouse</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;align-items:end;flex-wrap:wrap">
+      <div class="form-group" style="flex:1;min-width:140px">
+        <label>Price Range (per night)</label>
+        <div class="input-wrap">
+          <i class="ri-money-dollar-circle-line"></i>
+          <select>
+            <option>&#8358;0 - &#8358;100,000</option>
+            <option selected>&#8358;50,000 - &#8358;200,000</option>
+            <option>&#8358;100,000 - &#8358;350,000</option>
+            <option>&#8358;200,000 - &#8358;500,000+</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('results').scrollIntoView({behavior:'smooth'})">Search <i class="ri-search-line"></i><span class="btn-shine"></span></button>
+    </div>
+  </div>
+
+  <div id="results">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+      <p style="color:var(--text2);font-size:.9rem"><strong style="color:var(--text)">6 rooms</strong> available for your dates</p>
+      <div class="input-wrap" style="width:180px">
+        <i class="ri-sort-asc"></i>
+        <select>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Rating: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="rooms-grid">
+      <div class="room-card">
+        <div class="room-img">
+          <span class="room-badge gold">Best Seller</span>
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=400&h=260&fit=crop" alt="Presidential Suite"/>
+          <div class="room-price">&#8358;250,000 <span>/night</span></div>
+        </div>
+        <div class="room-body">
+          <div class="room-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+          <h3>Presidential Suite</h3>
+          <p>85m&sup2; of pure luxury with panoramic views, private butler service, and a grand master bedroom.</p>
+          <div class="room-amenities"><span>4 Guests</span><span>King Bed</span><span>City View</span></div>
+          <a href="room-details.html" class="btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">View Details <span class="btn-shine"></span></a>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img">
+          <span class="room-badge">Popular</span>
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=400&h=260&fit=crop" alt="Executive Room"/>
+          <div class="room-price">&#8358;150,000 <span>/night</span></div>
+        </div>
+        <div class="room-body">
+          <div class="room-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+          <h3>Executive Room</h3>
+          <p>55m&sup2; of refined comfort with a dedicated workspace, premium amenities, and executive lounge access.</p>
+          <div class="room-amenities"><span>3 Guests</span><span>Queen Bed</span><span>Skyline View</span></div>
+          <a href="room-details.html" class="btn-outline" style="width:100%;justify-content:center;margin-top:.5rem">View Details <i class="ri-arrow-right-up-line"></i></a>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img">
+          <span class="room-badge">New</span>
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&h=260&fit=crop" alt="Deluxe Room"/>
+          <div class="room-price">&#8358;95,000 <span>/night</span></div>
+        </div>
+        <div class="room-body">
+          <div class="room-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-line"></i></div>
+          <h3>Deluxe Room</h3>
+          <p>40m&sup2; elegantly appointed with modern furnishings, marble bathroom, and city views.</p>
+          <div class="room-amenities"><span>2 Guests</span><span>Queen Bed</span><span>City View</span></div>
+          <a href="room-details.html" class="btn-outline" style="width:100%;justify-content:center;margin-top:.5rem">View Details <i class="ri-arrow-right-up-line"></i></a>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&h=260&fit=crop" alt="Standard Room"/>
+          <div class="room-price">&#8358;55,000 <span>/night</span></div>
+        </div>
+        <div class="room-body">
+          <div class="room-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-line"></i></div>
+          <h3>Standard Room</h3>
+          <p>30m&sup2; cozy and comfortable with all essential amenities for a pleasant stay.</p>
+          <div class="room-amenities"><span>2 Guests</span><span>Double Bed</span><span>Courtyard View</span></div>
+          <a href="room-details.html" class="btn-outline" style="width:100%;justify-content:center;margin-top:.5rem">View Details <i class="ri-arrow-right-up-line"></i></a>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img">
+          <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=400&h=260&fit=crop" alt="Family Suite"/>
+          <div class="room-price">&#8358;180,000 <span>/night</span></div>
+        </div>
+        <div class="room-body">
+          <div class="room-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+          <h3>Family Suite</h3>
+          <p>70m&sup2; two-bedroom suite with living area, kitchenette, and child-friendly amenities.</p>
+          <div class="room-amenities"><span>5 Guests</span><span>2 Bedrooms</span><span>Garden View</span></div>
+          <a href="room-details.html" class="btn-outline" style="width:100%;justify-content:center;margin-top:.5rem">View Details <i class="ri-arrow-right-up-line"></i></a>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img">
+          <span class="room-badge gold">Exclusive</span>
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&h=260&fit=crop" alt="Penthouse"/>
+          <div class="room-price">&#8358;500,000 <span>/night</span></div>
+        </div>
+        <div class="room-body">
+          <div class="room-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+          <h3>Penthouse</h3>
+          <p>120m&sup2; top-floor masterpiece with private terrace, plunge pool, and 360&deg; city views.</p>
+          <div class="room-amenities"><span>6 Guests</span><span>King Bed</span><span>Panoramic View</span></div>
+          <a href="room-details.html" class="btn-outline" style="width:100%;justify-content:center;margin-top:.5rem">View Details <i class="ri-arrow-right-up-line"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark"><span class="logo-diamond"></span></div>
+        <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+      </a>
+      <p>Where luxury meets tomorrow. AURUM Hotels — Nigeria's premier five-star hospitality brand since 2004.</p>
+      <div class="footer-portals">
+        <a href="room-listing.html"><i class="ri-hotel-bed-line"></i> Browse Rooms</a>
+        <a href="login.html"><i class="ri-calendar-check-line"></i> My Bookings</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Hotel</h5>
+      <ul><li><a href="room-listing.html">Rooms &amp; Suites</a></li><li><a href="restaurant-menu.html">Dining</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Reservations</h5>
+      <ul><li><a href="room-listing.html">Book Now</a></li><li><a href="login.html">My Bookings</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Account</h5>
+      <ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 AURUM Hotels Nigeria. All rights reserved.</p>
+    <p class="ft-mono">Luxury Hospitality &middot; Lagos &middot; Abuja &middot; Port Harcourt</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

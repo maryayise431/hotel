@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maintenance Requests — AURUM Hotels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.modal-overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  z-index:2000;
+  padding:1rem;
+}
+.modal-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:2rem;
+  max-width:480px;
+  width:100%;
+  box-shadow:var(--shadow-lg);
+  text-align:center;
+}
+.modal-icon {
+  width:56px; height:56px;
+  border-radius:50%;
+  background:var(--gold-pale);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 1rem;
+  font-size:1.5rem;
+  color:var(--gold);
+}
+.modal-card h3 {
+  font-family:var(--font-head);
+  font-size:1.1rem;
+  font-weight:800;
+  margin-bottom:.5rem;
+}
+.modal-card p {
+  font-size:.85rem;
+  color:var(--text2);
+  margin-bottom:1.5rem;
+}
+.modal-actions {
+  display:flex; gap:.7rem; justify-content:center;
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info">
+        <i class="ri-user-3-line"></i>
+        Fatima K.
+        <span class="role-badge role-receptionist">Receptionist</span>
+      </span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-status.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="booking-creation.html" class="dash-menu-item"><i class="ri-add-circle-line"></i><span>New Booking</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <h1>Maintenance Requests</h1>
+        <p>Track and manage maintenance issues across the hotel</p>
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('maintenanceModal').style.display='flex'"><span class="btn-shine"></span> <i class="ri-add-line"></i> New Request</button>
+    </div>
+
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead>
+          <tr><th>Room</th><th>Issue</th><th>Priority</th><th>Reported By</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>106</td><td>AC not cooling</td><td><span class="badge badge-pending">High</span></td><td>Chidi Okafor</td><td>11 Jun 2026</td><td><span class="badge badge-pending">Open</span></td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+          <tr><td>204</td><td>Leaking faucet</td><td><span class="badge badge-available">Medium</span></td><td>Housekeeping</td><td>11 Jun 2026</td><td><span class="badge badge-available">In Progress</span></td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+          <tr><td>306</td><td>Broken TV remote</td><td><span class="badge badge-available">Low</span></td><td>Zainab Abubakar</td><td>10 Jun 2026</td><td><span class="badge badge-paid">Resolved</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>118</td><td>Water pressure low</td><td><span class="badge badge-pending">High</span></td><td>Housekeeping</td><td>10 Jun 2026</td><td><span class="badge badge-available">In Progress</span></td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+          <tr><td>410</td><td>Light bulb replacement</td><td><span class="badge badge-available">Low</span></td><td>Femi Balogun</td><td>09 Jun 2026</td><td><span class="badge badge-paid">Resolved</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>106</td><td>Door lock malfunction</td><td><span class="badge badge-pending">High</span></td><td>Front Desk</td><td>09 Jun 2026</td><td><span class="badge badge-pending">Open</span></td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+          <tr><td>208</td><td>Curtain rod broken</td><td><span class="badge badge-available">Low</span></td><td>Chioma Okafor</td><td>08 Jun 2026</td><td><span class="badge badge-paid">Resolved</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>303</td><td>Heater not working</td><td><span class="badge badge-available">Medium</span></td><td>Ibrahim Danjuma</td><td>08 Jun 2026</td><td><span class="badge badge-available">In Progress</span></td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="maintenanceModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-tools-line"></i></div>
+    <h3>New Maintenance Request</h3>
+    <p>Fill in the details to create a new maintenance request.</p>
+    <div style="text-align:left">
+      <div class="form-group">
+        <label>Room</label>
+        <div class="input-wrap">
+          <i class="ri-door-line"></i>
+          <select>
+            <option>101 — Standard</option>
+            <option>103 — Standard</option>
+            <option>105 — Deluxe</option>
+            <option>109 — Executive</option>
+            <option>111 — Suite</option>
+            <option>204 — Deluxe</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Issue Description</label>
+        <div class="input-wrap textarea-wrap">
+          <i class="ri-edit-line"></i>
+          <textarea rows="3" placeholder="Describe the issue..."></textarea>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Priority</label>
+        <div class="input-wrap">
+          <i class="ri-flag-line"></i>
+          <select>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="document.getElementById('maintenanceModal').style.display='none'">Cancel</button>
+      <button class="btn-primary" onclick="alert('Maintenance request submitted');document.getElementById('maintenanceModal').style.display='none'"><span class="btn-shine"></span> Submit</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

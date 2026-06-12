@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guest Management — AURUM Hotels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info">
+        <i class="ri-user-3-line"></i>
+        Fatima K.
+        <span class="role-badge role-receptionist">Receptionist</span>
+      </span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-status.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="booking-creation.html" class="dash-menu-item"><i class="ri-add-circle-line"></i><span>New Booking</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="page-header">
+      <h1>Guest Management</h1>
+      <p>View and manage guest profiles and history</p>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem">
+      <div class="form-group" style="margin-bottom:0">
+        <label>Search Guests</label>
+        <div class="input-wrap">
+          <i class="ri-search-line"></i>
+          <input type="text" placeholder="Search by name, email, phone, or booking ref...">
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Phone</th><th>Total Stays</th><th>Last Visit</th><th>Notes</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-weight:700">Chidi Okafor</td><td>chidi.okafor@email.com</td><td>+234 801 234 5678</td><td>4</td><td>11 Jun 2026</td><td>VIP — requests high floor</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Ngozi Eze</td><td>ngozi.eze@email.com</td><td>+234 802 345 6789</td><td>2</td><td>11 Jun 2026</td><td>Prefers quiet rooms</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Kunle Adeyemi</td><td>kunle.adeyemi@email.com</td><td>+234 803 456 7890</td><td>7</td><td>11 Jun 2026</td><td>Corporate account — Lufthansa</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Amara Obi</td><td>amara.obi@email.com</td><td>+234 804 567 8901</td><td>1</td><td>New</td><td>Birthday celebration</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Emeka Nwosu</td><td>emeka.nwosu@email.com</td><td>+234 805 678 9012</td><td>3</td><td>11 Jun 2026</td><td>Allergic to feathers</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Zainab Abubakar</td><td>zainab.abubakar@email.com</td><td>+234 806 789 0123</td><td>5</td><td>10 Jun 2026</td><td>Late check-out requested</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Femi Balogun</td><td>femi.balogun@email.com</td><td>+234 807 890 1234</td><td>2</td><td>08 May 2026</td><td>—</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Chioma Okafor</td><td>chioma.okafor@email.com</td><td>+234 808 901 2345</td><td>6</td><td>10 Jun 2026</td><td>Prefers connecting rooms</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Yakubu Suleiman</td><td>yakubu.suleiman@email.com</td><td>+234 809 012 3456</td><td>3</td><td>09 Jun 2026</td><td>Government official</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Segun Adegoke</td><td>segun.adegoke@email.com</td><td>+234 810 123 4567</td><td>8</td><td>08 Jun 2026</td><td>Regular — corporate rate</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Bisi Adewale</td><td>bisi.adewale@email.com</td><td>+234 811 234 5678</td><td>1</td><td>New</td><td>Early check-in requested</td><td><span class="badge badge-available">Active</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+          <tr><td style="font-weight:700">Chimamanda Adichie</td><td>chimamanda.a@email.com</td><td>+234 812 345 6789</td><td>12</td><td>08 Jun 2026</td><td>Author — VIP treatment</td><td><span class="badge badge-cancelled">Blacklist</span></td><td><button class="btn-outline btn-sm">View</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

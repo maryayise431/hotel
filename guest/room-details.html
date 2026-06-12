@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Presidential Suite — AURUM Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/guest.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="room-listing.html">Rooms</a></li>
+      <li><a href="restaurant-menu.html">Dining</a></li>
+      <li><a href="login.html" class="btn-login">Sign In <i class="ri-arrow-right-up-line"></i></a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section class="room-detail">
+  <a href="room-listing.html" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--text3);margin-bottom:1.5rem"><i class="ri-arrow-left-line"></i> Back to Rooms</a>
+  <div class="room-detail-grid">
+    <div class="room-detail-images">
+      <div class="room-detail-main-img">
+        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=700&h=450&fit=crop" alt="Presidential Suite"/>
+      </div>
+      <div class="room-detail-thumbs">
+        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=120&h=80&fit=crop" alt="View 1" class="active"/>
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=120&h=80&fit=crop" alt="View 2"/>
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=120&h=80&fit=crop" alt="View 3"/>
+        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=120&h=80&fit=crop" alt="View 4"/>
+      </div>
+    </div>
+    <div class="room-detail-info">
+      <div>
+        <div class="room-stars" style="margin-bottom:.3rem"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+        <h1 style="font-family:var(--font-head);font-size:1.8rem;font-weight:800;margin-bottom:.3rem">Presidential Suite</h1>
+        <p style="color:var(--text2);font-size:.9rem">Lagos, Nigeria</p>
+      </div>
+      <div class="room-detail-price">&#8358;250,000 <span>/ night</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1.2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+        <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">Max Guests</span><span style="font-weight:600;font-size:.9rem">4 Adults</span></div>
+        <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">Bed Type</span><span style="font-weight:600;font-size:.9rem">King-Size</span></div>
+        <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">Room Size</span><span style="font-weight:600;font-size:.9rem">85 m&sup2;</span></div>
+        <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">View</span><span style="font-weight:600;font-size:.9rem">Panoramic City</span></div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:800;margin-bottom:.6rem">Description</h3>
+        <p style="font-size:.88rem;color:var(--text2);line-height:1.7">Experience the height of luxury in our Presidential Suite. This 85m&sup2; sanctuary features a grand living room, marble-clad bathroom with Jacuzzi, dedicated butler service, and breathtaking panoramic views of the Lagos skyline. Every detail has been curated for the most discerning traveller.</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:800;margin-bottom:.6rem">Amenities</h3>
+        <div class="room-amenities">
+          <span><i class="ri-wifi-line"></i> Free WiFi</span>
+          <span><i class="ri-air-conditioner-line"></i> AC</span>
+          <span><i class="ri-tv-line"></i> 65" Smart TV</span>
+          <span><i class="ri-bubble-chart-line"></i> Jacuzzi</span>
+          <span><i class="ri-cup-line"></i> Mini Bar</span>
+          <span><i class="ri-safe-line"></i> Safe</span>
+          <span><i class="ri-user-heart-line"></i> Butler Service</span>
+          <span><i class="ri-coffee-line"></i> Nespresso</span>
+          <span><i class="ri-shield-line"></i> 24/7 Security</span>
+          <span><i class="ri-car-line"></i> Valet Parking</span>
+        </div>
+      </div>
+      <div style="padding:1.2rem;background:var(--surface2);border-radius:var(--r);border:1px solid var(--border)">
+        <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700;margin-bottom:.6rem">Ready to book this room?</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.8rem">
+          <div class="form-group">
+            <label>Check-in</label>
+            <div class="input-wrap"><i class="ri-calendar-line"></i><input type="date" value="2026-06-20"/></div>
+          </div>
+          <div class="form-group">
+            <label>Check-out</label>
+            <div class="input-wrap"><i class="ri-calendar-line"></i><input type="date" value="2026-06-23"/></div>
+          </div>
+        </div>
+        <a href="booking.html" class="btn-primary full-w">Book Now <i class="ri-arrow-right-up-line"></i><span class="btn-shine"></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem">
+    <h2 style="font-family:var(--font-head);font-size:1.2rem;font-weight:800;margin-bottom:1rem">Guest Reviews</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold)">AO</div>
+          <div><strong style="font-size:.85rem">Amara Okafor</strong><div class="room-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div></div>
+        </div>
+        <p style="font-size:.83rem;color:var(--text2);line-height:1.6">Absolutely breathtaking suite. The butler service was impeccable and the view of Lagos at sunset was unforgettable.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold)">KE</div>
+          <div><strong style="font-size:.85rem">Kunle Eze</strong><div class="room-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-line"></i></div></div>
+        </div>
+        <p style="font-size:.83rem;color:var(--text2);line-height:1.6">World-class luxury. The Jacuzzi and the marble bathroom were highlights. Would definitely recommend for special occasions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark"><span class="logo-diamond"></span></div>
+        <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+      </a>
+      <p>Where luxury meets tomorrow. AURUM Hotels — Nigeria's premier five-star hospitality brand since 2004.</p>
+      <div class="footer-portals">
+        <a href="room-listing.html"><i class="ri-hotel-bed-line"></i> Browse Rooms</a>
+        <a href="login.html"><i class="ri-calendar-check-line"></i> My Bookings</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Hotel</h5>
+      <ul><li><a href="room-listing.html">Rooms &amp; Suites</a></li><li><a href="restaurant-menu.html">Dining</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Reservations</h5>
+      <ul><li><a href="room-listing.html">Book Now</a></li><li><a href="login.html">My Bookings</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Account</h5>
+      <ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 AURUM Hotels Nigeria. All rights reserved.</p>
+    <p class="ft-mono">Luxury Hospitality &middot; Lagos &middot; Abuja &middot; Port Harcourt</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

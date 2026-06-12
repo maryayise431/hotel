@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's Departures — AURUM Hotels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info">
+        <i class="ri-user-3-line"></i>
+        Fatima K.
+        <span class="role-badge role-receptionist">Receptionist</span>
+      </span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-status.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="booking-creation.html" class="dash-menu-item"><i class="ri-add-circle-line"></i><span>New Booking</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="page-header">
+      <h1>Today's Departures</h1>
+      <p>9 guests scheduled to check out today — Wednesday, 11 June 2026</p>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon blue"><i class="ri-flight-takeoff-line"></i></div>
+        </div>
+        <div class="dash-stat-num">9</div>
+        <div class="dash-stat-label">Total Departures</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon green"><i class="ri-check-line"></i></div>
+        </div>
+        <div class="dash-stat-num">4</div>
+        <div class="dash-stat-label">Completed</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon gold"><i class="ri-time-line"></i></div>
+        </div>
+        <div class="dash-stat-num">5</div>
+        <div class="dash-stat-label">Pending</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon red"><i class="ri-money-dollar-box-line"></i></div>
+        </div>
+        <div class="dash-stat-num">&#8358;0</div>
+        <div class="dash-stat-label">Outstanding</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Guest Name</th><th>Room</th><th>Booking Ref</th><th>Check-Out Time</th><th>Status</th><th>Outstanding Charges</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Adaobi Okeke</td><td>102</td><td>BRK-1184</td><td>11:00</td><td><span class="badge badge-checked_out">Completed</span></td><td><span style="color:var(--success)">&#8358;0</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>Segun Adegoke</td><td>107</td><td>BRK-4427</td><td>12:30</td><td><span class="badge badge-pending">Pending</span></td><td><span style="color:var(--error)">&#8358;24,500</span></td><td><button class="btn-primary btn-sm" onclick="window.location.href='check-out.html'"><span class="btn-shine"></span> Check-Out</button></td></tr>
+          <tr><td>Mariam Bello</td><td>110</td><td>BRK-6391</td><td>10:00</td><td><span class="badge badge-checked_out">Completed</span></td><td><span style="color:var(--success)">&#8358;0</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>Oluwaseun Ojo</td><td>202</td><td>BRK-8742</td><td>14:00</td><td><span class="badge badge-pending">Pending</span></td><td><span style="color:var(--warning)">&#8358;8,200</span></td><td><button class="btn-primary btn-sm" onclick="window.location.href='check-out.html'"><span class="btn-shine"></span> Check-Out</button></td></tr>
+          <tr><td>Chimamanda Adichie</td><td>210</td><td>BRK-3356</td><td>10:30</td><td><span class="badge badge-checked_out">Completed</span></td><td><span style="color:var(--success)">&#8358;0</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>Ibrahim Danjuma</td><td>303</td><td>BRK-2189</td><td>12:00</td><td><span class="badge badge-pending">Pending</span></td><td><span style="color:var(--error)">&#8358;35,000</span></td><td><button class="btn-primary btn-sm" onclick="window.location.href='check-out.html'"><span class="btn-shine"></span> Check-Out</button></td></tr>
+          <tr><td>Ruth David</td><td>308</td><td>BRK-7564</td><td>11:30</td><td><span class="badge badge-checked_out">Completed</span></td><td><span style="color:var(--success)">&#8358;0</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>Chukwudi Eze</td><td>401</td><td>BRK-8831</td><td>13:00</td><td><span class="badge badge-pending">Pending</span></td><td><span style="color:var(--warning)">&#8358;12,800</span></td><td><button class="btn-primary btn-sm" onclick="window.location.href='check-out.html'"><span class="btn-shine"></span> Check-Out</button></td></tr>
+          <tr><td>Nneka Ugwu</td><td>405</td><td>BRK-5012</td><td>15:00</td><td><span class="badge badge-pending">Pending</span></td><td><span style="color:var(--error)">&#8358;47,300</span></td><td><button class="btn-primary btn-sm" onclick="window.location.href='check-out.html'"><span class="btn-shine"></span> Check-Out</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

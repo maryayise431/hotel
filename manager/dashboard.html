@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.bar-chart { display:flex; align-items:flex-end; gap:.5rem; height:180px; padding:1rem 0; }
+.bar-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.bar-fill { width:100%; background:var(--gold); border-radius:4px 4px 0 0; min-height:4px; transition:height .6s var(--ease); }
+.bar-fill.gold-bright { background:linear-gradient(to top, var(--gold), var(--gold-bright)); }
+.bar-value { font-family:var(--font-mono); font-size:.62rem; font-weight:600; color:var(--text); }
+.bar-label { font-family:var(--font-mono); font-size:.6rem; color:var(--text3); }
+.recent-bookings { margin-top:2rem; }
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,.5);
+  display:flex; align-items:center; justify-content:center;
+  z-index:2000; backdrop-filter:blur(4px);
+  padding:1rem;
+}
+.modal-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:2rem;
+  max-width:420px;
+  width:100%;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.modal-card h3 { font-family:var(--font-head); font-weight:800; font-size:1.1rem; margin-bottom:.5rem; }
+.modal-card p { font-size:.85rem; color:var(--text2); margin-bottom:1.3rem; }
+.modal-icon { width:56px; height:56px; border-radius:50%; background:var(--gold-pale); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:1.6rem; color:var(--gold); }
+.modal-actions { display:flex; gap:.8rem; justify-content:center; }
+.btn-block { width:100%; justify-content:center; }
+.pie-wrap { width:180px; height:180px; border-radius:50%; margin:0 auto; position:relative; }
+.pie-label { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:800; font-size:1.4rem; }
+.pie-label small { font-size:.65rem; font-weight:400; color:var(--text3); font-family:var(--font-mono); }
+.legend { display:flex; flex-direction:column; gap:.5rem; }
+.legend-item { display:flex; align-items:center; gap:.6rem; font-size:.82rem; }
+.legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Amara O.<span class="role-badge role-manager">Manager</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="dash-welcome">
+      <h1>Good morning, Amara.</h1>
+      <p>Here's your hotel overview for today.</p>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon gold"><i class="ri-hotel-bed-line"></i></div>
+        </div>
+        <div class="dash-stat-num">24</div>
+        <div class="dash-stat-label">Total Rooms</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon blue"><i class="ri-calendar-check-line"></i></div>
+        </div>
+        <div class="dash-stat-num">12</div>
+        <div class="dash-stat-label">Active Bookings</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon green"><i class="ri-checkbox-circle-line"></i></div>
+        </div>
+        <div class="dash-stat-num">8</div>
+        <div class="dash-stat-label">Available Rooms</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon red"><i class="ri-tools-line"></i></div>
+        </div>
+        <div class="dash-stat-num">2</div>
+        <div class="dash-stat-label">Maintenance</div>
+      </div>
+    </div>
+
+    <div class="dash-section">
+      <div class="dash-section-header">
+        <h3 class="dash-section-title">Revenue Trend (This Week)</h3>
+      </div>
+      <div class="card">
+        <div class="bar-chart">
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:60%"></div><div class="bar-value">&#8358;840K</div><span class="bar-label">Mon</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:75%"></div><div class="bar-value">&#8358;1.05M</div><span class="bar-label">Tue</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:55%"></div><div class="bar-value">&#8358;770K</div><span class="bar-label">Wed</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:85%"></div><div class="bar-value">&#8358;1.19M</div><span class="bar-label">Thu</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:70%"></div><div class="bar-value">&#8358;980K</div><span class="bar-label">Fri</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:90%"></div><div class="bar-value">&#8358;1.26M</div><span class="bar-label">Sat</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:65%"></div><div class="bar-value">&#8358;910K</div><span class="bar-label">Sun</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-section recent-bookings">
+      <div class="dash-section-header">
+        <h3 class="dash-section-title">Recent Bookings</h3>
+        <a href="#" class="btn-outline btn-sm">View All</a>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Mr. Chidi Okonkwo</td><td>Presidential Suite</td><td>10 Jun</td><td>13 Jun</td><td><span class="badge badge-checked_in">Checked In</span></td><td>&#8358;849,250</td></tr>
+            <tr><td>Ms. Sarah Okafor</td><td>Executive Room</td><td>11 Jun</td><td>14 Jun</td><td><span class="badge badge-pending">Reserved</span></td><td>&#8358;502,500</td></tr>
+            <tr><td>Dr. Michael Obi</td><td>Deluxe Room</td><td>09 Jun</td><td>12 Jun</td><td><span class="badge badge-checked_in">Checked In</span></td><td>&#8358;312,500</td></tr>
+            <tr><td>Mrs. Amara Eze</td><td>Family Suite</td><td>08 Jun</td><td>11 Jun</td><td><span class="badge badge-checked_out">Checked Out</span></td><td>&#8358;614,500</td></tr>
+            <tr><td>Mr. Tunde Balogun</td><td>Standard Room</td><td>12 Jun</td><td>14 Jun</td><td><span class="badge badge-pending">Pending</span></td><td>&#8358;140,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="dash-section">
+      <div class="dash-section-header">
+        <h3 class="dash-section-title">Revenue by Source</h3>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap">
+          <div class="pie-wrap" style="background:conic-gradient(var(--gold) 0% 45%, #3b82f6 45% 72%, #2d9b4e 72% 86%, #e8a020 86% 94%, #d14545 94% 100%)">
+            <div class="pie-label">&#8358;7.4M<span>Total</span></div>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>Room Bookings (45%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span>Restaurant (27%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#2d9b4e"></span>Spa &amp; Wellness (14%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#e8a020"></span>Events (8%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#d14545"></span>Other (6%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-section">
+      <div class="dash-section-header">
+        <h3 class="dash-section-title">Quick Actions</h3>
+      </div>
+      <div class="quick-actions">
+        <a href="#" class="quick-action"><i class="ri-add-circle-line"></i> New Booking</a>
+        <a href="#" class="quick-action"><i class="ri-user-add-line"></i> Register Guest</a>
+        <a href="#" class="quick-action"><i class="ri-file-list-3-line"></i> Invoices</a>
+        <a href="occupancy-reports.html" class="quick-action"><i class="ri-pie-chart-line"></i> Reports</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from the manager dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary btn-block" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+document.getElementById('logoutTrigger')?.addEventListener('click',function(e){e.preventDefault();document.getElementById('logoutModal').style.display='flex'});
+document.getElementById('cancelLogout')?.addEventListener('click',function(){document.getElementById('logoutModal').style.display='none'});
+</script>
+</body>
+</html>

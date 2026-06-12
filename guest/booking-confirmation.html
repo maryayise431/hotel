@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booking Confirmed — AURUM Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="room-listing.html">Rooms</a></li>
+      <li><a href="restaurant-menu.html">Dining</a></li>
+      <li><a href="login.html" class="btn-login">Sign In <i class="ri-arrow-right-up-line"></i></a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section style="padding:calc(var(--nav-h) + 3rem) 1rem 3rem;max-width:640px;margin:0 auto;text-align:center">
+  <div style="width:80px;height:80px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem">
+    <i class="ri-check-line" style="font-size:2.2rem;color:var(--success)"></i>
+  </div>
+  <h1 style="font-family:var(--font-head);font-size:1.8rem;font-weight:800;margin-bottom:.5rem">Booking Confirmed!</h1>
+  <p style="color:var(--text2);font-size:.9rem;margin-bottom:.5rem">Your reservation at AURUM Hotels has been confirmed.</p>
+  <p style="font-family:var(--font-mono);font-size:1.1rem;color:var(--gold);margin-bottom:2rem">AUR-20260611-2847</p>
+
+  <div class="card" style="text-align:left;margin-bottom:2rem">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:.85rem">
+      <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">Property</span><strong>AURUM Hotels Lagos</strong></div>
+      <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">Room</span><strong>Presidential Suite</strong></div>
+      <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">Check-in</span><strong>20 Jun 2026 (3:00 PM)</strong></div>
+      <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">Check-out</span><strong>23 Jun 2026 (12:00 PM)</strong></div>
+      <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">Guests</span><strong>2 Adults</strong></div>
+      <div><span style="display:block;font-family:var(--font-mono);font-size:.65rem;color:var(--text3);letter-spacing:.06em">Total Paid</span><strong style="color:var(--gold)">&#8358;849,250</strong></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center">
+    <a href="invoices.html" class="btn-outline"><i class="ri-file-list-3-line"></i> View Invoice</a>
+    <a href="active-bookings.html" class="btn-outline"><i class="ri-calendar-check-line"></i> My Bookings</a>
+    <a href="#" class="btn-primary" onclick="alert('Receipt download would start');return false"><i class="ri-download-line"></i> Download Receipt<span class="btn-shine"></span></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark"><span class="logo-diamond"></span></div>
+        <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+      </a>
+      <p>Where luxury meets tomorrow. AURUM Hotels — Nigeria's premier five-star hospitality brand since 2004.</p>
+      <div class="footer-portals">
+        <a href="room-listing.html"><i class="ri-hotel-bed-line"></i> Browse Rooms</a>
+        <a href="login.html"><i class="ri-calendar-check-line"></i> My Bookings</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Hotel</h5>
+      <ul><li><a href="room-listing.html">Rooms &amp; Suites</a></li><li><a href="restaurant-menu.html">Dining</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Reservations</h5>
+      <ul><li><a href="room-listing.html">Book Now</a></li><li><a href="login.html">My Bookings</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Account</h5>
+      <ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 AURUM Hotels Nigeria. All rights reserved.</p>
+    <p class="ft-mono">Luxury Hospitality &middot; Lagos &middot; Abuja &middot; Port Harcourt</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

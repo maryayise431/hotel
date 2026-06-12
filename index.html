@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AURUM Hotels — Where Luxury Meets Tomorrow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ══════════════════ NAV ══════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-mark">
+          <span class="logo-diamond"></span>
+        </div>
+        <div class="logo-text-wrap">
+          <span class="logo-aurum">AURUM</span>
+          <span class="logo-sub">HOTELS</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="guest/room-listing.html">Rooms</a></li>
+        <li><a href="guest/restaurant-menu.html">Dining</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="guest/login.html" class="btn-login">Sign In <i class="ri-arrow-right-up-line"></i></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="ri-sun-line" id="themeIcon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ §1 HERO ══════════════════ -->
+  <section class="hero" id="home">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-grid"></div>
+    <div class="hero-radial"></div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge reveal-up">
+          <span class="badge-pulse"></span>
+          <i class="ri-star-fill"></i>
+          5-Star Certified · Lagos, Abuja &amp; Port Harcourt
+        </div>
+
+        <h1 class="hero-title reveal-up" style="animation-delay:.1s">
+          <span>The Art of</span>
+          <span class="gold-text"><em>Extraordinary</em></span>
+          <span>Hospitality</span>
+        </h1>
+
+        <p class="hero-desc reveal-up" style="animation-delay:.2s">
+          AURUM Hotels redefines luxury for the modern traveller. Every room, every meal, every moment — crafted with uncommon precision to exceed your every expectation.
+        </p>
+
+        <div class="hero-ctas reveal-up" style="animation-delay:.3s">
+          <a href="guest/login.html" class="btn-primary">
+            <span class="btn-shine"></span>
+            Reserve a Room <i class="ri-arrow-right-line"></i>
+          </a>
+          <a href="guest/room-listing.html" class="btn-outline">
+            Explore Suites <i class="ri-hotel-line"></i>
+          </a>
+        </div>
+
+        <div class="hero-trust reveal-up" style="animation-delay:.4s">
+          <div class="trust-item">
+            <i class="ri-star-fill"></i>
+            <span>Forbes 5-Star</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <i class="ri-map-pin-fill"></i>
+            <span>3 Prime Locations</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <i class="ri-calendar-fill"></i>
+            <span>Est. 2004</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal-right">
+        <div class="dashboard-preview">
+          <div class="dash-topbar">
+            <div class="dash-dots"><span></span><span></span><span></span></div>
+            <span class="dash-title">AURUM Smart Concierge</span>
+            <div class="dash-status"><span class="live-dot"></span>Live</div>
+          </div>
+          <div class="dash-body">
+            <div class="dash-sidebar">
+              <div class="ds-item active"><i class="ri-home-5-line"></i></div>
+              <div class="ds-item"><i class="ri-hotel-bed-line"></i></div>
+              <div class="ds-item"><i class="ri-restaurant-line"></i></div>
+              <div class="ds-item"><i class="ri-spa-line"></i></div>
+              <div class="ds-item"><i class="ri-car-line"></i></div>
+            </div>
+            <div class="dash-main">
+              <div class="dash-welcome">Welcome back, Emeka 👋</div>
+              <div class="dash-cards">
+                <div class="dc gold">
+                  <i class="ri-hotel-bed-fill"></i>
+                  <span class="dc-num">3</span>
+                  <span class="dc-lbl">Nights</span>
+                </div>
+                <div class="dc dark">
+                  <i class="ri-star-fill"></i>
+                  <span class="dc-num">4.9</span>
+                  <span class="dc-lbl">Rating</span>
+                </div>
+              </div>
+              <div class="dash-result-row">
+                <div class="dr-label">Spa Access</div>
+                <div class="dr-bar"><div class="dr-fill" style="width:100%"></div></div>
+                <div class="dr-score">✓</div>
+              </div>
+              <div class="dash-result-row">
+                <div class="dr-label">Room Service</div>
+                <div class="dr-bar"><div class="dr-fill" style="width:100%"></div></div>
+                <div class="dr-score">24h</div>
+              </div>
+              <div class="dash-result-row">
+                <div class="dr-label">Loyalty Pts</div>
+                <div class="dr-bar"><div class="dr-fill f2" style="width:72%"></div></div>
+                <div class="dr-score">720<span>pts</span></div>
+              </div>
+              <div class="dash-semester">
+                <span class="ds-label">Current Stay</span>
+                <span class="ds-val gold-chip">Presidential Suite</span>
+              </div>
+              <div class="dash-notify">
+                <i class="ri-restaurant-2-line"></i>
+                <span>Breakfast served 6 – 10 AM at The Aurum Terrace</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ §2 ABOUT ══════════════════ -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-image-col reveal-up">
+        <div class="about-img-stack">
+          <div class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80" alt="AURUM Hotel Lobby"/>
+          </div>
+          <div class="about-img-sm">
+            <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=500&q=80" alt="Hotel Room"/>
+          </div>
+          <div class="about-badge-float">
+            <i class="ri-award-fill"></i>
+            <span>Best Luxury Hotel<br>Nigeria 2024</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text reveal-right">
+        <div class="sec-tag"><i class="ri-hotel-line"></i> Our Story</div>
+        <h2 class="sec-title">Crafted for Those Who<br><span class="gold-text">Demand the Best</span></h2>
+        <p class="sec-body">
+          Founded in 2004, AURUM Hotels was born from a single conviction: that Nigeria deserved a hospitality brand with no ceiling on excellence. We built our first property in Lagos with 80 rooms, a rooftop terrace, and an obsession with detail that has never wavered.
+        </p>
+        <p class="sec-body">
+          Today, three flagship properties across Lagos, Abuja, and Port Harcourt host over 200,000 guests annually. Yet every stay feels personal — because at AURUM, luxury is not a category, it is a standard.
+        </p>
+
+        <div class="about-pillars">
+          <div class="pillar reveal" data-delay="0">
+            <div class="pillar-icon"><i class="ri-leaf-line"></i></div>
+            <div>
+              <h4>Sustainable Luxury</h4>
+              <p>Net-zero commitment by 2030, without compromising an ounce of comfort.</p>
+            </div>
+          </div>
+          <div class="pillar reveal" data-delay="100">
+            <div class="pillar-icon"><i class="ri-cpu-line"></i></div>
+            <div>
+              <h4>Smart Rooms</h4>
+              <p>AI-powered climate, lighting, and concierge built into every suite.</p>
+            </div>
+          </div>
+          <div class="pillar reveal" data-delay="200">
+            <div class="pillar-icon"><i class="ri-heart-3-line"></i></div>
+            <div>
+              <h4>Human Touch</h4>
+              <p>Technology serves people here — never the other way around.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ §3 ROOMS ══════════════════ -->
+  <section class="rooms-sec" id="rooms">
+    <div class="rooms-inner">
+      <div class="sec-center reveal-up">
+        <div class="sec-tag"><i class="ri-hotel-bed-line"></i> Accommodations</div>
+        <h2 class="sec-title">Rooms &amp; <span class="gold-text">Suites</span></h2>
+        <p class="sec-body">From intimate Deluxe Rooms to the sprawling Presidential Suite — every space is a statement of intent.</p>
+      </div>
+
+      <div class="rooms-grid">
+        <div class="room-card reveal" data-delay="0">
+          <div class="room-img">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="Deluxe Room"/>
+            <div class="room-badge">From &#8358;85,000/night</div>
+          </div>
+          <div class="room-body">
+            <div class="room-stars">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <h3>Deluxe Room</h3>
+            <p>Elegant 42 m² rooms featuring city views, king bed, rain shower, and AURUM's signature pillow menu.</p>
+            <div class="room-amenities">
+              <span><i class="ri-wifi-line"></i> Fibre WiFi</span>
+              <span><i class="ri-tv-line"></i> Smart TV</span>
+              <span><i class="ri-temp-cold-line"></i> Climate AI</span>
+              <span><i class="ri-cup-line"></i> Nespresso</span>
+            </div>
+            <a href="guest/login.html" class="btn-outline">Book Now <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </div>
+
+        <div class="room-card room-featured reveal" data-delay="120">
+          <div class="room-img">
+            <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=700&q=80" alt="Executive Suite"/>
+            <div class="room-badge gold-badge">Most Popular</div>
+          </div>
+          <div class="room-body">
+            <div class="room-stars">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <h3>Executive Suite</h3>
+            <p>A 90 m² sanctuary with a separate living area, panoramic windows, private bar, and dedicated butler service.</p>
+            <div class="room-amenities">
+              <span><i class="ri-wifi-line"></i> Fibre WiFi</span>
+              <span><i class="ri-goblet-line"></i> Butler</span>
+              <span><i class="ri-building-line"></i> Panoramic</span>
+              <span><i class="ri-spa-line"></i> Spa Access</span>
+            </div>
+            <a href="guest/login.html" class="btn-primary">
+              <span class="btn-shine"></span>
+              Book Now <i class="ri-arrow-right-line"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="room-card reveal" data-delay="240">
+          <div class="room-img">
+            <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=700&q=80" alt="Presidential Suite"/>
+            <div class="room-badge">From &#8358;450,000/night</div>
+          </div>
+          <div class="room-body">
+            <div class="room-stars">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <h3>Presidential Suite</h3>
+            <p>200 m² of absolute opulence — private terrace, jacuzzi, dining for eight, and round-the-clock concierge.</p>
+            <div class="room-amenities">
+              <span><i class="ri-vip-crown-fill"></i> VIP</span>
+              <span><i class="ri-car-line"></i> Chauffeur</span>
+              <span><i class="ri-shield-star-line"></i> Security</span>
+              <span><i class="ri-drop-line"></i> Jacuzzi</span>
+            </div>
+            <a href="guest/login.html" class="btn-outline">Book Now <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ §4 EXPERIENCE ══════════════════ -->
+  <section class="experience-sec" id="experience">
+    <div class="exp-inner">
+      <div class="sec-center reveal-up">
+        <div class="sec-tag light"><i class="ri-magic-line"></i> The AURUM Experience</div>
+        <h2 class="sec-title light">Beyond the Room.<br><span class="gold-text">An Entire World</span></h2>
+        <p class="sec-body light">Every amenity, every touchpoint, engineered to transform a stay into a memory.</p>
+      </div>
+
+      <div class="exp-grid">
+        <div class="exp-card reveal" data-delay="0">
+          <div class="exp-icon-wrap">
+            <i class="ri-restaurant-2-line"></i>
+          </div>
+          <h3>The Aurum Terrace</h3>
+          <p>Award-winning Nigerian fusion cuisine by Executive Chef Tola Adeyemi, served under open skies with panoramic city views.</p>
+          <ul class="exp-feats">
+            <li><i class="ri-check-line"></i> Fine Dining & Casual Lounge</li>
+            <li><i class="ri-check-line"></i> Private Chef's Table</li>
+            <li><i class="ri-check-line"></i> Wine Cellar Access</li>
+            <li><i class="ri-check-line"></i> In-Room Dining 24/7</li>
+          </ul>
+          <div class="exp-cta">
+            <a href="guest/restaurant-menu.html" class="exp-btn">Reserve a Table <i class="ri-calendar-check-line"></i></a>
+          </div>
+        </div>
+
+        <div class="exp-card exp-gold reveal" data-delay="120">
+          <div class="exp-icon-wrap gold-icon">
+            <i class="ri-spa-line"></i>
+          </div>
+          <h3>Aurum Wellness Spa</h3>
+          <p>A 3,000 m² sanctuary of calm — holistic treatments, salt pools, steam rooms, and an Olympic-length lap pool.</p>
+          <ul class="exp-feats">
+            <li><i class="ri-check-line"></i> Traditional & Modern Treatments</li>
+            <li><i class="ri-check-line"></i> Couple's Retreat Suites</li>
+            <li><i class="ri-check-line"></i> Hydrotherapy Circuit</li>
+            <li><i class="ri-check-line"></i> Personal Wellness Coach</li>
+          </ul>
+          <div class="exp-cta">
+            <a href="guest/login.html" class="exp-btn gold-btn">Book a Treatment <i class="ri-calendar-check-line"></i></a>
+          </div>
+        </div>
+
+        <div class="exp-card reveal" data-delay="240">
+          <div class="exp-icon-wrap">
+            <i class="ri-presentation-line"></i>
+          </div>
+          <h3>Event &amp; Conference</h3>
+          <p>Eight versatile venues from intimate boardrooms to a 1,200-capacity grand ballroom — equipped with broadcast-grade AV.</p>
+          <ul class="exp-feats">
+            <li><i class="ri-check-line"></i> Hybrid Event Technology</li>
+            <li><i class="ri-check-line"></i> Dedicated Events Planner</li>
+            <li><i class="ri-check-line"></i> Bespoke Catering Packages</li>
+            <li><i class="ri-check-line"></i> 5G Connectivity</li>
+          </ul>
+          <div class="exp-cta">
+            <a href="guest/login.html" class="exp-btn">Plan an Event <i class="ri-calendar-check-line"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="platform-feature-row">
+        <div class="pf-item reveal" data-delay="0">
+          <i class="ri-wifi-fill"></i>
+          <span>Gigabit WiFi</span>
+        </div>
+        <div class="pf-item reveal" data-delay="60">
+          <i class="ri-moon-clear-line"></i>
+          <span>24/7 Concierge</span>
+        </div>
+        <div class="pf-item reveal" data-delay="120">
+          <i class="ri-car-wash-line"></i>
+          <span>Valet Parking</span>
+        </div>
+        <div class="pf-item reveal" data-delay="180">
+          <i class="ri-shield-star-line"></i>
+          <span>Elite Security</span>
+        </div>
+        <div class="pf-item reveal" data-delay="240">
+          <i class="ri-flight-takeoff-line"></i>
+          <span>Airport Transfer</span>
+        </div>
+        <div class="pf-item reveal" data-delay="300">
+          <i class="ri-smartphone-line"></i>
+          <span>Smart Room App</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ §5 STATS ══════════════════ -->
+  <section class="stats-sec" id="stats">
+    <div class="stats-inner">
+      <div class="stats-text reveal-up">
+        <div class="sec-tag"><i class="ri-bar-chart-box-line"></i> By the Numbers</div>
+        <h2 class="sec-title">Two Decades of<br><span class="gold-text">Unmatched Excellence</span></h2>
+        <p class="sec-body">AURUM Hotels has hosted presidents, CEOs, and dreamers. The numbers tell only part of the story.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card reveal" data-delay="0">
+          <div class="stat-icon"><i class="ri-user-smile-fill"></i></div>
+          <div class="stat-num" data-target="200000">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Guests Hosted</div>
+          <div class="stat-accent"></div>
+        </div>
+        <div class="stat-card reveal" data-delay="80">
+          <div class="stat-icon"><i class="ri-hotel-bed-fill"></i></div>
+          <div class="stat-num" data-target="340">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Rooms &amp; Suites</div>
+          <div class="stat-accent"></div>
+        </div>
+        <div class="stat-card reveal" data-delay="160">
+          <div class="stat-icon"><i class="ri-star-fill"></i></div>
+          <div class="stat-num" data-target="20">0</div>
+          <div class="stat-plus"></div>
+          <div class="stat-label">Years of Excellence</div>
+          <div class="stat-accent"></div>
+        </div>
+        <div class="stat-card reveal" data-delay="240">
+          <div class="stat-icon"><i class="ri-map-pin-fill"></i></div>
+          <div class="stat-num" data-target="3">0</div>
+          <div class="stat-plus"></div>
+          <div class="stat-label">Prime Properties</div>
+          <div class="stat-accent"></div>
+        </div>
+        <div class="stat-card reveal" data-delay="320">
+          <div class="stat-icon"><i class="ri-percent-fill"></i></div>
+          <div class="stat-num" data-target="97">0</div>
+          <div class="stat-plus">%</div>
+          <div class="stat-label">Guest Satisfaction</div>
+          <div class="stat-accent"></div>
+        </div>
+        <div class="stat-card reveal" data-delay="400">
+          <div class="stat-icon"><i class="ri-award-fill"></i></div>
+          <div class="stat-num" data-target="18">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Industry Awards</div>
+          <div class="stat-accent"></div>
+        </div>
+      </div>
+
+      <div class="stats-image-row reveal-up">
+        <div class="si-block">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80" alt="Hotel Pool"/>
+          <div class="si-caption">Rooftop Infinity Pool</div>
+        </div>
+        <div class="si-block">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurant"/>
+          <div class="si-caption">The Aurum Terrace</div>
+        </div>
+        <div class="si-block">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80" alt="Spa"/>
+          <div class="si-caption">Aurum Wellness Spa</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ §6 BOOKING ══════════════════ -->
+  <section class="booking-sec" id="booking">
+    <div class="booking-inner">
+      <div class="booking-text reveal-up">
+        <div class="sec-tag"><i class="ri-calendar-check-line"></i> Reservations</div>
+        <h2 class="sec-title">Plan Your<br><span class="gold-text">Perfect Stay</span></h2>
+        <p class="sec-body">Reserve your room in minutes. Our reservation team is available 24/7 to assist with bespoke requests, special occasions, and group bookings.</p>
+      </div>
+
+      <div class="booking-grid">
+        <div class="booking-steps">
+          <div class="adm-step reveal" data-delay="0">
+            <div class="adm-num">01</div>
+            <div class="adm-step-content">
+              <h4><i class="ri-search-eye-line"></i> Choose Your Room</h4>
+              <p>Browse Deluxe Rooms, Executive Suites, or our Presidential Suite and select your preferred property in Lagos, Abuja, or Port Harcourt.</p>
+            </div>
+          </div>
+          <div class="adm-step reveal" data-delay="100">
+            <div class="adm-num">02</div>
+            <div class="adm-step-content">
+              <h4><i class="ri-calendar-2-line"></i> Select Your Dates</h4>
+              <p>Pick your check-in and check-out dates. Flexible cancellation available up to 48 hours before arrival on most room types.</p>
+            </div>
+          </div>
+          <div class="adm-step reveal" data-delay="200">
+            <div class="adm-num">03</div>
+            <div class="adm-step-content">
+              <h4><i class="ri-add-circle-line"></i> Add Experiences</h4>
+              <p>Enhance your stay with spa credits, airport transfers, private dining, or a curated anniversary or celebration package.</p>
+            </div>
+          </div>
+          <div class="adm-step reveal" data-delay="300">
+            <div class="adm-num">04</div>
+            <div class="adm-step-content">
+              <h4><i class="ri-bank-card-2-line"></i> Confirm &amp; Pay</h4>
+              <p>Secure your reservation with a card or bank transfer. Your e-confirmation and smart room code arrive instantly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-wrap reveal-right">
+          <div class="req-card">
+            <h3><i class="ri-hotel-bed-line"></i> Quick Reservation</h3>
+            <div class="req-tabs">
+              <button class="req-tab active" data-tab="lagos">Lagos</button>
+              <button class="req-tab" data-tab="abuja">Abuja</button>
+              <button class="req-tab" data-tab="ph">Port Harcourt</button>
+            </div>
+
+            <div class="req-content active" id="tab-lagos">
+              <ul class="req-list">
+                <li><i class="ri-checkbox-circle-fill"></i> Victoria Island, Lagos</li>
+                <li><i class="ri-checkbox-circle-fill"></i> 140 Rooms &amp; Suites</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Rooftop Pool &amp; Spa</li>
+                <li><i class="ri-checkbox-circle-fill"></i> 3 Dining Venues</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Grand Ballroom</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Airport: 35 min</li>
+              </ul>
+            </div>
+            <div class="req-content" id="tab-abuja">
+              <ul class="req-list">
+                <li><i class="ri-checkbox-circle-fill"></i> Central Business District, Abuja</li>
+                <li><i class="ri-checkbox-circle-fill"></i> 110 Rooms &amp; Suites</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Sky Bar &amp; Terrace</li>
+                <li><i class="ri-checkbox-circle-fill"></i> State-of-the-Art Gym</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Conference Centre</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Airport: 20 min</li>
+              </ul>
+            </div>
+            <div class="req-content" id="tab-ph">
+              <ul class="req-list">
+                <li><i class="ri-checkbox-circle-fill"></i> GRA Phase 2, Port Harcourt</li>
+                <li><i class="ri-checkbox-circle-fill"></i> 90 Rooms &amp; Suites</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Garden Pool &amp; Spa</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Harbour-View Restaurant</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Helipad Access</li>
+                <li><i class="ri-checkbox-circle-fill"></i> Airport: 25 min</li>
+              </ul>
+            </div>
+
+            <div class="adm-deadline">
+              <i class="ri-gift-line"></i>
+              <div>
+                <span class="dl-label">Current Offer</span>
+                <span class="dl-date">Stay 3 Nights, Pay 2 — July 2026</span>
+              </div>
+            </div>
+
+            <a href="guest/login.html" class="btn-primary full-w">
+              <span class="btn-shine"></span>
+              Reserve Now <i class="ri-external-link-line"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ §7 CONTACT ══════════════════ -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-text reveal-up">
+        <div class="sec-tag"><i class="ri-customer-service-2-line"></i> Contact Us</div>
+        <h2 class="sec-title">We're Here<br>for <span class="gold-text">You, Always</span></h2>
+        <p class="sec-body">Our guest relations team operates around the clock. Reach out for reservations, event planning, or any special request — no ask is too great.</p>
+
+        <div class="contact-info">
+          <div class="ci-item">
+            <div class="ci-icon"><i class="ri-map-pin-2-fill"></i></div>
+            <div>
+              <span class="ci-label">Flagship</span>
+              <span class="ci-val">14 Aurum Boulevard, Victoria Island, Lagos, Nigeria</span>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon"><i class="ri-phone-fill"></i></div>
+            <div>
+              <span class="ci-label">Reservations</span>
+              <span class="ci-val">+234 800 AURUM 00 (24/7)</span>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon"><i class="ri-mail-fill"></i></div>
+            <div>
+              <span class="ci-label">Email</span>
+              <span class="ci-val">reservations@aurumhotels.ng</span>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon"><i class="ri-time-fill"></i></div>
+            <div>
+              <span class="ci-label">Concierge Hours</span>
+              <span class="ci-val">24 Hours · 7 Days a Week · 365 Days</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="#" class="soc-link"><i class="ri-facebook-fill"></i></a>
+          <a href="#" class="soc-link"><i class="ri-twitter-x-fill"></i></a>
+          <a href="#" class="soc-link"><i class="ri-instagram-fill"></i></a>
+          <a href="#" class="soc-link"><i class="ri-whatsapp-fill"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal-right">
+        <form class="contact-form" id="contactForm">
+          <h3>Send a Message</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <div class="input-wrap">
+                <i class="ri-user-3-line"></i>
+                <input type="text" placeholder="Your full name" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-wrap">
+                <i class="ri-mail-line"></i>
+                <input type="email" placeholder="your@email.com" required/>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <div class="input-wrap">
+              <i class="ri-file-text-line"></i>
+              <select>
+                <option value="">Select a subject</option>
+                <option>Room Reservation</option>
+                <option>Event / Conference</option>
+                <option>Spa &amp; Wellness</option>
+                <option>Loyalty Programme</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <div class="input-wrap textarea-wrap">
+              <i class="ri-message-2-line"></i>
+              <textarea placeholder="Tell us how we can help..." rows="5" required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary full-w submit-btn">
+            <span class="btn-shine"></span>
+            <span class="btn-text">Send Message <i class="ri-send-plane-fill"></i></span>
+            <span class="btn-loading" style="display:none"><i class="ri-loader-4-line spin"></i> Sending…</span>
+          </button>
+          <div class="form-success" id="formSuccess">
+            <i class="ri-checkbox-circle-fill"></i>
+            Message received! Our team will respond within 2 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-mark">
+            <span class="logo-diamond"></span>
+          </div>
+          <div class="logo-text-wrap">
+            <span class="logo-aurum">AURUM</span>
+            <span class="logo-sub">HOTELS</span>
+          </div>
+        </a>
+        <p>Where luxury meets tomorrow. AURUM Hotels — Nigeria's premier five-star hospitality brand since 2004.</p>
+        <div class="footer-portals">
+          <a href="guest/room-listing.html"><i class="ri-hotel-bed-line"></i> Browse Rooms</a>
+          <a href="guest/login.html"><i class="ri-calendar-check-line"></i> My Bookings</a>
+          <a href="guest/register.html"><i class="ri-user-star-line"></i> Join Rewards</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Hotel</h5>
+        <ul>
+          <li><a href="guest/room-listing.html">Rooms &amp; Suites</a></li>
+          <li><a href="guest/restaurant-menu.html">Dining</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Reservations</h5>
+        <ul>
+          <li><a href="guest/login.html">Book Now</a></li>
+          <li><a href="guest/login.html">My Bookings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Account</h5>
+        <ul>
+          <li><a href="guest/login.html">Sign In</a></li>
+          <li><a href="guest/register.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Staff</h5>
+        <ul>
+          <li><a href="receptionist/dashboard.html">Receptionist</a></li>
+          <li><a href="manager/dashboard.html">Manager</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 AURUM Hotels Nigeria. All rights reserved.</p>
+      <p class="ft-mono">Luxury Hospitality &middot; Lagos &middot; Abuja &middot; Port Harcourt</p>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

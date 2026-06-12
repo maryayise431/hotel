@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Reports — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.bar-chart { display:flex; align-items:flex-end; gap:.5rem; height:180px; padding:1rem 0; }
+.bar-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.bar-fill { width:100%; border-radius:4px 4px 0 0; min-height:4px; }
+.bar-fill.gold-bright { background:linear-gradient(to top, var(--gold), var(--gold-bright)); }
+.bar-value { font-family:var(--font-mono); font-size:.62rem; font-weight:600; color:var(--text); }
+.bar-label { font-family:var(--font-mono); font-size:.6rem; color:var(--text3); }
+.pie-wrap { width:180px; height:180px; border-radius:50%; margin:0 auto; position:relative; }
+.pie-label { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:800; font-size:1.4rem; }
+.pie-label small { font-size:.65rem; font-weight:400; color:var(--text3); font-family:var(--font-mono); }
+.legend { display:flex; flex-direction:column; gap:.5rem; }
+.legend-item { display:flex; align-items:center; gap:.6rem; font-size:.82rem; }
+.legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Amara M. <span class="role-badge role-manager">Manager</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="dash-section-header">
+      <h2 class="dash-section-title" style="font-size:1.3rem">Revenue Reports</h2>
+      <span style="font-family:var(--font-mono);font-size:.72rem;color:var(--text3)">Year-to-Date</span>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon gold"><i class="ri-funds-line"></i></div>
+          <span class="dash-stat-change up">+15%</span>
+        </div>
+        <div class="dash-stat-num">&#8358;84.6M</div>
+        <div class="dash-stat-label">Total Revenue</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon blue"><i class="ri-hotel-bed-line"></i></div>
+          <span class="dash-stat-change up">+12%</span>
+        </div>
+        <div class="dash-stat-num">&#8358;62.1M</div>
+        <div class="dash-stat-label">Room Revenue</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon green"><i class="ri-restaurant-line"></i></div>
+          <span class="dash-stat-change up">+22%</span>
+        </div>
+        <div class="dash-stat-num">&#8358;15.3M</div>
+        <div class="dash-stat-label">F&amp;B Revenue</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon purple"><i class="ri-add-box-line"></i></div>
+          <span class="dash-stat-change up">+8%</span>
+        </div>
+        <div class="dash-stat-num">&#8358;7.2M</div>
+        <div class="dash-stat-label">Other Revenue</div>
+      </div>
+    </div>
+
+    <div class="reports-grid">
+      <div class="report-card full">
+        <div class="card-header"><h3 class="card-title">Monthly Revenue (&#8358;)</h3></div>
+        <div class="bar-chart">
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:55%"></div><div class="bar-value">&#8358;8.2M</div><span class="bar-label">Jan</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:62%"></div><div class="bar-value">&#8358;9.4M</div><span class="bar-label">Feb</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:70%"></div><div class="bar-value">&#8358;10.8M</div><span class="bar-label">Mar</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:58%"></div><div class="bar-value">&#8358;8.9M</div><span class="bar-label">Apr</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:78%"></div><div class="bar-value">&#8358;12.1M</div><span class="bar-label">May</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:85%"></div><div class="bar-value">&#8358;13.5M</div><span class="bar-label">Jun</span></div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Revenue by Room Type</h3></div>
+        <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap">
+          <div class="pie-wrap" style="background:conic-gradient(var(--gold) 0% 32%, #3b82f6 32% 52%, #2d9b4e 52% 68%, #e8a020 68% 80%, #d14545 80% 100%)">
+            <div class="pie-label">&#8358;84.5M<span>Total</span></div>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>Executive Suite (32%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span>Deluxe (20%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#2d9b4e"></span>Presidential (16%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#e8a020"></span>Standard (12%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#d14545"></span>Family &amp; Other (20%)</div>
+          </div>
+        </div>
+      </div>
+      <div class="report-card full">
+        <div class="card-header"><h3 class="card-title">Revenue by Category</h3></div>
+        <table class="data-table">
+          <thead><tr><th>Category</th><th>Revenue</th><th>Bookings</th><th>% of Total</th><th>Trend</th></tr></thead>
+          <tbody>
+            <tr><td>Executive Suite</td><td>&#8358;18.5M</td><td>120</td><td>21.9%</td><td><span class="badge badge-available">Rising</span></td></tr>
+            <tr><td>Deluxe Double</td><td>&#8358;14.8M</td><td>185</td><td>17.5%</td><td><span class="badge badge-available">Rising</span></td></tr>
+            <tr><td>Standard Double</td><td>&#8358;12.6M</td><td>210</td><td>14.9%</td><td><span class="badge badge-occupied">Stable</span></td></tr>
+            <tr><td>Presidential Suite</td><td>&#8358;11.2M</td><td>42</td><td>13.2%</td><td><span class="badge badge-available">Rising</span></td></tr>
+            <tr><td>Standard Single</td><td>&#8358;9.5M</td><td>198</td><td>11.2%</td><td><span class="badge badge-occupied">Stable</span></td></tr>
+            <tr><td>Deluxe Single</td><td>&#8358;8.0M</td><td>110</td><td>9.5%</td><td><span class="badge badge-maintenance">Declining</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

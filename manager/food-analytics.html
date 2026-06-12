@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Analytics — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.bar-chart { display:flex; align-items:flex-end; gap:.5rem; height:180px; padding:1rem 0; }
+.bar-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.bar-fill { width:100%; border-radius:4px 4px 0 0; min-height:4px; }
+.bar-fill.gold-bright { background:linear-gradient(to top, var(--gold), var(--gold-bright)); }
+.bar-value { font-family:var(--font-mono); font-size:.62rem; font-weight:600; color:var(--text); }
+.bar-label { font-family:var(--font-mono); font-size:.6rem; color:var(--text3); }
+.pie-wrap { width:180px; height:180px; border-radius:50%; margin:0 auto; position:relative; }
+.pie-label { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:800; font-size:1.4rem; }
+.pie-label small { font-size:.65rem; font-weight:400; color:var(--text3); font-family:var(--font-mono); }
+.legend { display:flex; flex-direction:column; gap:.5rem; }
+.legend-item { display:flex; align-items:center; gap:.6rem; font-size:.82rem; }
+.legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.rank-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:24px; height:24px; border-radius:50%;
+  font-family:var(--font-head); font-size:.72rem; font-weight:700;
+}
+.rank-1 { background:var(--gold); color:#fff; }
+.rank-2 { background:#b0b0b0; color:#fff; }
+.rank-3 { background:#cd7f32; color:#fff; }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Amara M. <span class="role-badge role-manager">Manager</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="dash-section-header">
+      <h2 class="dash-section-title" style="font-size:1.3rem">Food Analytics</h2>
+    </div>
+
+    <div class="reports-grid">
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Popular Items Ranking</h3></div>
+        <table class="data-table">
+          <thead><tr><th>#</th><th>Item</th><th>Orders</th></tr></thead>
+          <tbody>
+            <tr><td><span class="rank-num rank-1">1</span></td><td>Jollof Rice &amp; Chicken</td><td>328</td></tr>
+            <tr><td><span class="rank-num rank-2">2</span></td><td>Grilled Tilapia</td><td>245</td></tr>
+            <tr><td><span class="rank-num rank-3">3</span></td><td>Egusi Soup &amp; Pounded Yam</td><td>212</td></tr>
+            <tr><td><span class="rank-num" style="background:var(--surface2);color:var(--text3)">4</span></td><td>Chapman Mocktail</td><td>198</td></tr>
+            <tr><td><span class="rank-num" style="background:var(--surface2);color:var(--text3)">5</span></td><td>Pepper Soup</td><td>186</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Peak Order Times</h3></div>
+        <div class="bar-chart">
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:20%"></div><div class="bar-value">24</div><span class="bar-label">7a</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:15%"></div><div class="bar-value">18</div><span class="bar-label">10a</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:100%"></div><div class="bar-value">156</div><span class="bar-label">1p</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:40%"></div><div class="bar-value">52</div><span class="bar-label">4p</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:90%"></div><div class="bar-value">128</div><span class="bar-label">7p</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:60%"></div><div class="bar-value">86</div><span class="bar-label">10p</span></div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Category Sales</h3></div>
+        <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap">
+          <div class="pie-wrap" style="background:conic-gradient(var(--gold) 0% 48%, #3b82f6 48% 72%, #2d9b4e 72% 86%, #e8a020 86% 100%)">
+            <div class="pie-label">&#8358;9.8M<span>Total</span></div>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>Main Course (48%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span>Appetizer (24%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#2d9b4e"></span>Beverages (14%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#e8a020"></span>Desserts (14%)</div>
+          </div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Average Prep Time</h3></div>
+        <p style="font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--gold)">18<span style="font-size:1rem;color:var(--text3)"> mins</span></p>
+        <p style="font-size:.82rem;color:var(--text2)">Across all menu items</p>
+      </div>
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Ingredient Usage (Top 5)</h3></div>
+        <table class="data-table">
+          <thead><tr><th>Ingredient</th><th>Used In</th><th>Monthly Usage</th></tr></thead>
+          <tbody>
+            <tr><td>Rice</td><td>4 items</td><td>450 kg</td></tr>
+            <tr><td>Chicken</td><td>3 items</td><td>380 kg</td></tr>
+            <tr><td>Tomatoes</td><td>5 items</td><td>320 kg</td></tr>
+            <tr><td>Yam</td><td>2 items</td><td>280 kg</td></tr>
+            <tr><td>Fish</td><td>2 items</td><td>195 kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="report-card full">
+        <div class="card-header"><h3 class="card-title">Waste Report (This Month)</h3></div>
+        <table class="data-table">
+          <thead><tr><th>Category</th><th>Waste (kg)</th><th>Cost (&#8358;)</th><th>% of Total</th></tr></thead>
+          <tbody>
+            <tr><td>Produce</td><td>85 kg</td><td>&#8358;212,500</td><td>35%</td></tr>
+            <tr><td>Meat &amp; Poultry</td><td>42 kg</td><td>&#8358;315,000</td><td>28%</td></tr>
+            <tr><td>Dairy</td><td>28 kg</td><td>&#8358;84,000</td><td>12%</td></tr>
+            <tr><td>Dry Goods</td><td>35 kg</td><td>&#8358;52,500</td><td>15%</td></tr>
+            <tr><td>Beverages</td><td>18 L</td><td>&#8358;36,000</td><td>10%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

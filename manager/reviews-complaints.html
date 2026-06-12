@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews &amp; Complaints — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.tab-bar { display:flex; gap:.4rem; margin-bottom:1.5rem; }
+.tab-btn { padding:.5rem 1.2rem; border:1.5px solid var(--border); border-radius:8px; font-family:var(--font-head); font-size:.8rem; font-weight:600; color:var(--text2); background:transparent; cursor:pointer; transition:all var(--dur); }
+.tab-btn.active { background:var(--gold); color:#fff; border-color:var(--gold); }
+.tab-btn:hover:not(.active) { border-color:var(--gold); color:var(--gold); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+.stars { color:var(--gold-bright); font-size:.9rem; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Amara M. <span class="role-badge role-manager">Manager</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="dash-section-header">
+      <h2 class="dash-section-title" style="font-size:1.3rem">Reviews &amp; Complaints</h2>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="reviews">Reviews</button>
+      <button class="tab-btn" data-tab="complaints">Complaints</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-reviews">
+      <div class="card" style="padding:0;overflow:auto">
+        <table class="data-table">
+          <thead><tr><th>Rating</th><th>Guest</th><th>Room</th><th>Date</th><th>Comment</th><th>Response</th></tr></thead>
+          <tbody>
+            <tr><td><div class="stars">?????</div></td><td>Oluwaseun A.</td><td>118</td><td>Jun 10</td><td>Excellent service! The staff was incredibly attentive.</td><td><span class="badge badge-available">Replied</span></td></tr>
+            <tr><td><div class="stars">?????</div></td><td>Chioma N.</td><td>106</td><td>Jun 9</td><td>Lovely room, great view. Breakfast could be better.</td><td><span class="badge badge-available">Replied</span></td></tr>
+            <tr><td><div class="stars">?????</div></td><td>Musa I.</td><td>122</td><td>Jun 8</td><td>World-class facility. Will definitely return.</td><td><span class="badge badge-available">Replied</span></td></tr>
+            <tr><td><div class="stars">?????</div></td><td>Folake O.</td><td>103</td><td>Jun 7</td><td>Good value but AC was noisy at night.</td><td><span class="badge badge-pending">Pending</span></td></tr>
+            <tr><td><div class="stars">?????</div></td><td>Emeka O.</td><td>111</td><td>Jun 6</td><td>Comfortable stay. The pool area is beautiful.</td><td><span class="badge badge-available">Replied</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-complaints">
+      <div class="card" style="padding:0;overflow:auto">
+        <table class="data-table">
+          <thead><tr><th>Guest</th><th>Issue</th><th>Priority</th><th>Status</th><th>Assigned To</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Musa Ibrahim</td><td>Room AC not cooling properly</td><td><span class="badge badge-pending">High</span></td><td><span class="badge badge-occupied">In Progress</span></td><td>Tunde B.</td><td><button class="btn-outline btn-sm">Resolve</button></td></tr>
+            <tr><td>Chidi O.</td><td>Late room service</td><td><span class="badge badge-occupied">Medium</span></td><td><span class="badge badge-pending">Open</span></td><td>&mdash;</td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+            <tr><td>Folake Ogunlesi</td><td>Noisy neighbours after midnight</td><td><span class="badge badge-occupied">Medium</span></td><td><span class="badge badge-available">Resolved</span></td><td>Kelechi N.</td><td><button class="btn-outline btn-sm">View</button></td></tr>
+            <tr><td>Ngozi O.</td><td>Shower water pressure low</td><td><span class="badge badge-pending">High</span></td><td><span class="badge badge-occupied">In Progress</span></td><td>Tunde B.</td><td><button class="btn-outline btn-sm">Resolve</button></td></tr>
+            <tr><td>Emeka Okafor</td><td>Billing discrepancy</td><td><span class="badge badge-maintenance">Low</span></td><td><span class="badge badge-pending">Open</span></td><td>Amara M.</td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  var panels=document.querySelectorAll('.tab-panel');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.classList.remove('active')});
+      panels.forEach(function(p){p.classList.remove('active')});
+      this.classList.add('active');
+      document.getElementById('panel-'+this.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>

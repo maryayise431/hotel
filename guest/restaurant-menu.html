@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurant Menu — AURUM Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="room-listing.html">Rooms</a></li>
+      <li><a href="restaurant-menu.html">Dining</a></li>
+      <li><a href="login.html" class="btn-login">Sign In <i class="ri-arrow-right-up-line"></i></a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section style="padding:calc(var(--nav-h) + 3rem) clamp(1rem,4vw,3rem) 3rem;max-width:1280px;margin:0 auto">
+  <div class="page-header">
+    <h1>Restaurant Menu</h1>
+    <p>Experience the finest Nigerian and international cuisine at AURUM Hotels</p>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+      <button class="req-tab active">All</button>
+      <button class="req-tab">Starters</button>
+      <button class="req-tab">Main Courses</button>
+      <button class="req-tab">Grills &amp; Suya</button>
+      <button class="req-tab">Swallows &amp; Soups</button>
+      <button class="req-tab">Desserts</button>
+      <button class="req-tab">Beverages</button>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;margin-bottom:1.5rem">
+    <a href="food-cart.html" class="btn-outline"><i class="ri-shopping-cart-line"></i> View Cart <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font-size:.65rem;font-weight:700">3</span></a>
+  </div>
+
+  <h2 style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;margin-bottom:1rem">Starters</h2>
+  <div class="food-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2rem">
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="height:160px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=300&h=180&fit=crop" alt="Pepper Soup" style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Catfish Pepper Soup</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;4,500</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Spicy catfish broth with native herbs, uziza leaves, and traditional spices.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="height:160px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=300&h=180&fit=crop" alt="Spring Rolls" style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Chicken Spring Rolls</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;3,200</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Crispy rolls stuffed with seasoned chicken and vegetables, served with sweet chilli dip.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="height:160px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&h=180&fit=crop" alt="Plantain Chips" style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Spiced Plantain Chips</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;2,500</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Crispy fried plantain crisps tossed with chilli, garlic, and native spices.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;margin-bottom:1rem">Main Courses</h2>
+  <div class="food-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2rem">
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="height:160px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=300&h=180&fit=crop" alt="Jollof Rice" style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Signature Jollof Rice</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;6,500</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Our award-winning jollof rice with smoked paprika, thyme, and mixed vegetables. Served with fried plantain.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="height:160px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&h=180&fit=crop" alt="Fried Rice" style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Nigerian Fried Rice</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;5,800</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Stir-fried rice with liver, shrimp, green peas, carrots, sweet corn, and curry spices.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="height:160px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=300&h=180&fit=crop" alt="White Rice & Stew" style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Steamed Rice &amp; Tomato Stew</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;4,800</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Fluffy steamed rice with rich tomato stew, fried plantain, and your choice of protein.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;margin-bottom:1rem">Grills &amp; Suya</h2>
+  <div class="food-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2rem">
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="height:160px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&h=180&fit=crop" alt="Suya" style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Beef Suya (10 sticks)</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;7,500</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Tender grilled beef skewers with suya spice, sliced onions, tomatoes, and fresh pepper.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="height:160px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=300&h=180&fit=crop" alt="Grilled Fish" style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Grilled Tilapia</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;8,500</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Whole tilapia marinated in herbs and spices, grilled to perfection. Served with plantain and jollof.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="height:160px;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300&h=180&fit=crop" alt="Grilled Chicken" style="width:100%;height:100%;object-fit:cover"/>
+      </div>
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Grilled Chicken (Full)</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;9,500</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Whole grilled chicken with lemon-herb marinade, served with chips, coleslaw, and ketchup.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;margin-bottom:1rem">Swallows &amp; Soups</h2>
+  <div class="food-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:2rem">
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Egusi Soup &amp; Pounded Yam</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;5,500</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Rich melon seed soup with spinach, assorted meat, and smooth pounded yam.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Ogbono Soup &amp; Amala</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;4,800</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Smooth draw soup made from ogbono seeds, served with amala and assorted meat.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Efo Riro &amp; Fufu</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;5,200</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Rich vegetable soup cooked in tomato-pepper base with assorted meat and fufu.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="font-family:var(--font-head);font-size:1.1rem;font-weight:800;margin-bottom:1rem">Desserts &amp; Beverages</h2>
+  <div class="food-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem">
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Chapman Mocktail</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;2,500</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">The classic Nigerian mocktail with grenadine, cucumber, lemon, and Angostura bitters.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Zobo Drink</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;1,800</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Refreshing hibiscus drink infused with ginger, cloves, and pineapple. Served chilled.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+    <div class="food-card" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--dur)">
+      <div style="padding:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:.4rem">
+          <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Puff Puff (5 pieces)</h3>
+          <strong style="color:var(--gold);font-family:var(--font-head)">&#8358;2,000</strong>
+        </div>
+        <p style="font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem">Golden fried Nigerian dough balls, light and fluffy. Served with chocolate dip.</p>
+        <button class="btn-primary btn-sm" onclick="alert('Added to cart!')"><i class="ri-add-line"></i> Add<span class="btn-shine"></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark"><span class="logo-diamond"></span></div>
+        <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+      </a>
+      <p>Where luxury meets tomorrow. AURUM Hotels — Nigeria's premier five-star hospitality brand since 2004.</p>
+      <div class="footer-portals">
+        <a href="room-listing.html"><i class="ri-hotel-bed-line"></i> Browse Rooms</a>
+        <a href="login.html"><i class="ri-calendar-check-line"></i> My Bookings</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Hotel</h5>
+      <ul><li><a href="room-listing.html">Rooms &amp; Suites</a></li><li><a href="restaurant-menu.html">Dining</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Reservations</h5>
+      <ul><li><a href="room-listing.html">Book Now</a></li><li><a href="login.html">My Bookings</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Account</h5>
+      <ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 AURUM Hotels Nigeria. All rights reserved.</p>
+    <p class="ft-mono">Luxury Hospitality &middot; Lagos &middot; Abuja &middot; Port Harcourt</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

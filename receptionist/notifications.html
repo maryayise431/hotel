@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications — AURUM Hotels Receptionist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Fatima K.<span class="role-badge role-receptionist">Receptionist</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+    <nav class="dash-menu">
+      <a href="room-status.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="booking-creation.html" class="dash-menu-item"><i class="ri-add-circle-line"></i><span>New Booking</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="page-header">
+      <h1>Notifications</h1>
+      <p>Stay updated with hotel operations and alerts</p>
+    </div>
+
+    <div class="card" style="padding:0">
+      <div class="gd-noti-item" style="display:flex;gap:.8rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);align-items:flex-start;background:var(--gold-pale)">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0"><i class="ri-check-line"></i></div>
+        <div style="flex:1">
+          <strong style="font-size:.85rem;display:block">Booking Confirmed</strong>
+          <span style="font-size:.78rem;color:var(--text3);display:block">Presidential Suite — 20-23 Jun, booked by Chidi O. via walk-in.</span>
+          <span style="font-size:.7rem;color:var(--text3);font-family:var(--font-mono);margin-top:.3rem;display:block">1 hour ago</span>
+        </div>
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:.5rem"></span>
+      </div>
+      <div class="gd-noti-item" style="display:flex;gap:.8rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);align-items:flex-start">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--error);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0"><i class="ri-close-line"></i></div>
+        <div style="flex:1">
+          <strong style="font-size:.85rem;display:block">Booking Cancelled</strong>
+          <span style="font-size:.78rem;color:var(--text3);display:block">Executive Room #208 — 15-18 Jun, cancelled by guest.</span>
+          <span style="font-size:.7rem;color:var(--text3);font-family:var(--font-mono);margin-top:.3rem;display:block">3 hours ago</span>
+        </div>
+      </div>
+      <div class="gd-noti-item" style="display:flex;gap:.8rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);align-items:flex-start">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--warning);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0"><i class="ri-tools-line"></i></div>
+        <div style="flex:1">
+          <strong style="font-size:.85rem;display:block">Maintenance Request</strong>
+          <span style="font-size:.78rem;color:var(--text3);display:block">Room 106 — AC unit not cooling. Priority: High.</span>
+          <span style="font-size:.7rem;color:var(--text3);font-family:var(--font-mono);margin-top:.3rem;display:block">5 hours ago</span>
+        </div>
+      </div>
+      <div class="gd-noti-item" style="display:flex;gap:.8rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);align-items:flex-start">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--info);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0"><i class="ri-flight-land-line"></i></div>
+        <div style="flex:1">
+          <strong style="font-size:.85rem;display:block">Early Arrival Alert</strong>
+          <span style="font-size:.78rem;color:var(--text3);display:block">Guest Zainab A. arriving at 10 AM — Room 201 being expedited.</span>
+          <span style="font-size:.7rem;color:var(--text3);font-family:var(--font-mono);margin-top:.3rem;display:block">8 hours ago</span>
+        </div>
+      </div>
+      <div class="gd-noti-item" style="display:flex;gap:.8rem;padding:1rem 1.2rem;align-items:flex-start">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0"><i class="ri-star-line"></i></div>
+        <div style="flex:1">
+          <strong style="font-size:.85rem;display:block">New Review</strong>
+          <span style="font-size:.78rem;color:var(--text3);display:block">Executive Suite guest rated 5/5 — "Outstanding service!"</span>
+          <span style="font-size:.7rem;color:var(--text3);font-family:var(--font-mono);margin-top:.3rem;display:block">1 day ago</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

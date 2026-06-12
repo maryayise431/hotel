@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Dashboard — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.kpi-compare { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:2rem; }
+.bar-chart { display:flex; align-items:flex-end; gap:.5rem; height:160px; padding:1rem 0; }
+.bar-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.bar-fill { width:100%; border-radius:4px 4px 0 0; min-height:4px; }
+.bar-fill.gold-bright { background:linear-gradient(to top, var(--gold), var(--gold-bright)); }
+.bar-fill.blue-grad { background:linear-gradient(to top, #3b82f6, #60a5fa); }
+.bar-value { font-family:var(--font-mono); font-size:.62rem; font-weight:600; color:var(--text); }
+.bar-label { font-family:var(--font-mono); font-size:.6rem; color:var(--text3); }
+.pie-wrap { width:180px; height:180px; border-radius:50%; margin:0 auto; position:relative; }
+.pie-label { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:800; font-size:1.4rem; }
+.pie-label small { font-size:.65rem; font-weight:400; color:var(--text3); font-family:var(--font-mono); }
+.legend { display:flex; flex-direction:column; gap:.5rem; }
+.legend-item { display:flex; align-items:center; gap:.6rem; font-size:.82rem; }
+.legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+@media(max-width:900px){ .kpi-compare { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Amara M. <span class="role-badge role-manager">Manager</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="dash-section-header">
+      <h2 class="dash-section-title" style="font-size:1.3rem">Performance Dashboard</h2>
+      <span style="font-family:var(--font-mono);font-size:.72rem;color:var(--text3)">Q2 2026</span>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon gold"><i class="ri-percent-line"></i></div>
+          <span class="dash-stat-change up">+4%</span>
+        </div>
+        <div class="dash-stat-num">72%</div>
+        <div class="dash-stat-label">Occupancy</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon blue"><i class="ri-money-dollar-circle-line"></i></div>
+          <span class="dash-stat-change up">+8%</span>
+        </div>
+        <div class="dash-stat-num">&#8358;142.5K</div>
+        <div class="dash-stat-label">ADR</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon green"><i class="ri-funds-line"></i></div>
+          <span class="dash-stat-change up">+11%</span>
+        </div>
+        <div class="dash-stat-num">&#8358;102.6K</div>
+        <div class="dash-stat-label">RevPAR</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon purple"><i class="ri-line-chart-line"></i></div>
+          <span class="dash-stat-change up">+6%</span>
+        </div>
+        <div class="dash-stat-num">&#8358;78.4K</div>
+        <div class="dash-stat-label">GOPAR</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon orange"><i class="ri-star-line"></i></div>
+          <span class="dash-stat-change up">+2%</span>
+        </div>
+        <div class="dash-stat-num">4.6</div>
+        <div class="dash-stat-label">Guest Sat.</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon teal"><i class="ri-emotion-line"></i></div>
+          <span class="dash-stat-change up">+3%</span>
+        </div>
+        <div class="dash-stat-num">4.2</div>
+        <div class="dash-stat-label">Employee Sat.</div>
+      </div>
+    </div>
+
+    <div class="reports-grid">
+      <div class="report-card full">
+        <div class="card-header"><h3 class="card-title">Month-over-Month Comparison</h3></div>
+        <div class="bar-chart">
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:55%"></div><div class="bar-value">55%</div><span class="bar-label">Jan</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:62%"></div><div class="bar-value">62%</div><span class="bar-label">Feb</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:70%"></div><div class="bar-value">70%</div><span class="bar-label">Mar</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:58%"></div><div class="bar-value">58%</div><span class="bar-label">Apr</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:78%"></div><div class="bar-value">78%</div><span class="bar-label">May</span></div>
+          <div class="bar-item"><div class="bar-fill gold-bright" style="height:85%"></div><div class="bar-value">85%</div><span class="bar-label">Jun</span></div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Booking Source</h3></div>
+        <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap">
+          <div class="pie-wrap" style="background:conic-gradient(#3b82f6 0% 48%, var(--gold) 48% 72%, #2d9b4e 72% 86%, #d14545 86% 94%, #e8a020 94% 100%)">
+            <div class="pie-label">412<span>Bookings</span></div>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span>Online (48%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>Walk-in (24%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#2d9b4e"></span>Corporate (14%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#d14545"></span>Travel Agent (8%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#e8a020"></span>Other (6%)</div>
+          </div>
+        </div>
+      </div>
+      <div class="report-card full">
+        <div class="card-header"><h3 class="card-title">YTD Performance</h3></div>
+        <table class="data-table">
+          <thead><tr><th>Metric</th><th>Q1 2026</th><th>Q2 2026</th><th>Change</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td>Occupancy Rate</td><td>62%</td><td>72%</td><td><span class="badge badge-available">+10%</span></td><td>75%</td></tr>
+            <tr><td>ADR</td><td>&#8358;135,000</td><td>&#8358;142,500</td><td><span class="badge badge-available">+5.6%</span></td><td>&#8358;150,000</td></tr>
+            <tr><td>RevPAR</td><td>&#8358;83,700</td><td>&#8358;102,600</td><td><span class="badge badge-available">+22.6%</span></td><td>&#8358;112,500</td></tr>
+            <tr><td>GOPAR</td><td>&#8358;62,400</td><td>&#8358;78,400</td><td><span class="badge badge-available">+25.6%</span></td><td>&#8358;85,000</td></tr>
+            <tr><td>Guest Satisfaction</td><td>4.4</td><td>4.6</td><td><span class="badge badge-available">+0.2</span></td><td>4.8</td></tr>
+            <tr><td>Employee Satisfaction</td><td>3.9</td><td>4.2</td><td><span class="badge badge-available">+0.3</span></td><td>4.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Top 3 Categories</h3></div>
+        <table class="data-table">
+          <thead><tr><th>Category</th><th>Revenue</th><th>Occ. %</th></tr></thead>
+          <tbody>
+            <tr><td>Executive Suite</td><td>&#8358;18.5M</td><td>78%</td></tr>
+            <tr><td>Deluxe Double</td><td>&#8358;14.8M</td><td>71%</td></tr>
+            <tr><td>Standard Double</td><td>&#8358;12.6M</td><td>65%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room Service Orders — AURUM Hotels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info">
+        <i class="ri-user-3-line"></i>
+        Fatima K.
+        <span class="role-badge role-receptionist">Receptionist</span>
+      </span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-status.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="booking-creation.html" class="dash-menu-item"><i class="ri-add-circle-line"></i><span>New Booking</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="page-header">
+      <h1>Room Service Orders</h1>
+      <p>Track and fulfill in-room service requests</p>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon gold"><i class="ri-room-service-line"></i></div>
+        </div>
+        <div class="dash-stat-num">10</div>
+        <div class="dash-stat-label">Total Requests</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon green"><i class="ri-check-line"></i></div>
+        </div>
+        <div class="dash-stat-num">4</div>
+        <div class="dash-stat-label">Completed</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon blue"><i class="ri-time-line"></i></div>
+        </div>
+        <div class="dash-stat-num">4</div>
+        <div class="dash-stat-label">In Progress</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon red"><i class="ri-alarm-line"></i></div>
+        </div>
+        <div class="dash-stat-num">2</div>
+        <div class="dash-stat-label">Pending</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead>
+          <tr><th>Service Type</th><th>Room</th><th>Requested By</th><th>Time</th><th>Priority</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Extra Towels</td><td>101</td><td>Chidi Okafor</td><td>14:00</td><td><span class="badge badge-available">Normal</span></td><td><span class="badge badge-pending">Pending</span></td><td><button class="btn-primary btn-sm"><span class="btn-shine"></span> Fulfill</button></td></tr>
+          <tr><td>Dinner Service</td><td>105</td><td>Ngozi Eze</td><td>14:30</td><td><span class="badge badge-pending">High</span></td><td><span class="badge badge-available">In Progress</span></td><td><button class="btn-outline btn-sm">Update</button></td></tr>
+          <tr><td>Pillow Menu</td><td>112</td><td>Kunle Adeyemi</td><td>14:45</td><td><span class="badge badge-available">Normal</span></td><td><span class="badge badge-paid">Completed</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>Laundry Pickup</td><td>108</td><td>Amara Obi</td><td>15:00</td><td><span class="badge badge-available">Normal</span></td><td><span class="badge badge-pending">Pending</span></td><td><button class="btn-primary btn-sm"><span class="btn-shine"></span> Fulfill</button></td></tr>
+          <tr><td>Breakfast Tray</td><td>115</td><td>Emeka Nwosu</td><td>15:15</td><td><span class="badge badge-pending">High</span></td><td><span class="badge badge-available">In Progress</span></td><td><button class="btn-outline btn-sm">Update</button></td></tr>
+          <tr><td>Mini Bar Restock</td><td>201</td><td>Zainab Abubakar</td><td>15:30</td><td><span class="badge badge-available">Low</span></td><td><span class="badge badge-paid">Completed</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>Extra Blanket</td><td>204</td><td>Femi Balogun</td><td>16:00</td><td><span class="badge badge-available">Normal</span></td><td><span class="badge badge-available">In Progress</span></td><td><button class="btn-outline btn-sm">Update</button></td></tr>
+          <tr><td>Wine Service</td><td>301</td><td>Yakubu Suleiman</td><td>16:30</td><td><span class="badge badge-pending">High</span></td><td><span class="badge badge-paid">Completed</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+          <tr><td>Shoe Shine</td><td>310</td><td>Ifeanyi Okonkwo</td><td>17:00</td><td><span class="badge badge-available">Low</span></td><td><span class="badge badge-available">In Progress</span></td><td><button class="btn-outline btn-sm">Update</button></td></tr>
+          <tr><td>Document Printing</td><td>404</td><td>Bisi Adewale</td><td>17:30</td><td><span class="badge badge-available">Normal</span></td><td><span class="badge badge-paid">Completed</span></td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

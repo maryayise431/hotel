@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maintenance Management — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,.5);
+  display:flex; align-items:center; justify-content:center;
+  z-index:2000; backdrop-filter:blur(4px);
+  padding:1rem;
+}
+.modal-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:2rem;
+  max-width:520px;
+  width:100%;
+  box-shadow:var(--shadow-lg);
+}
+.modal-card h3 { font-family:var(--font-head); font-weight:800; font-size:1.1rem; margin-bottom:1.2rem; }
+.modal-actions { display:flex; gap:.8rem; justify-content:flex-end; margin-top:1rem; }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Amara M. <span class="role-badge role-manager">Manager</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="dash-section-header">
+      <h2 class="dash-section-title" style="font-size:1.3rem">Maintenance Management</h2>
+      <button class="btn-primary btn-sm" id="reportIssueBtn"><span class="btn-shine"></span><i class="ri-add-line"></i> Report Issue</button>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon orange"><i class="ri-error-warning-line"></i></div>
+        </div>
+        <div class="dash-stat-num">5</div>
+        <div class="dash-stat-label">Open</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon blue"><i class="ri-loader-line"></i></div>
+        </div>
+        <div class="dash-stat-num">3</div>
+        <div class="dash-stat-label">In Progress</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon green"><i class="ri-check-double-line"></i></div>
+        </div>
+        <div class="dash-stat-num">2</div>
+        <div class="dash-stat-label">Completed Today</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon red"><i class="ri-alarm-warning-line"></i></div>
+        </div>
+        <div class="dash-stat-num">2</div>
+        <div class="dash-stat-label">Urgent</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>Issue</th><th>Room/Area</th><th>Priority</th><th>Status</th><th>Assigned To</th><th>Reported</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td>AC not cooling</td><td>Room 112</td><td><span class="badge badge-pending">Urgent</span></td><td><span class="badge badge-occupied">In Progress</span></td><td>Tunde B.</td><td>Jun 11</td><td><button class="btn-outline btn-sm">Resolve</button></td></tr>
+          <tr><td>Leaking faucet</td><td>Room 105 bath</td><td><span class="badge badge-occupied">Medium</span></td><td><span class="badge badge-pending">Open</span></td><td>&mdash;</td><td>Jun 11</td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+          <tr><td>Broken TV</td><td>Room 121</td><td><span class="badge badge-occupied">Medium</span></td><td><span class="badge badge-pending">Open</span></td><td>&mdash;</td><td>Jun 10</td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+          <tr><td>Light fixture repair</td><td>Room 110</td><td><span class="badge badge-available">Low</span></td><td><span class="badge badge-occupied">In Progress</span></td><td>Tunde B.</td><td>Jun 10</td><td><button class="btn-outline btn-sm">Resolve</button></td></tr>
+          <tr><td>Pool pump issue</td><td>Pool area</td><td><span class="badge badge-pending">Urgent</span></td><td><span class="badge badge-pending">Open</span></td><td>&mdash;</td><td>Jun 11</td><td><button class="btn-outline btn-sm">Assign</button></td></tr>
+          <tr><td>Door lock malfunction</td><td>Room 116</td><td><span class="badge badge-occupied">Medium</span></td><td><span class="badge badge-available">Completed</span></td><td>Tunde B.</td><td>Jun 9</td><td><span style="font-size:.78rem;color:var(--text3)">Done</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="reportIssueModal" style="display:none">
+  <div class="modal-card">
+    <h3>Report Maintenance Issue</h3>
+    <div class="form-group"><label>Issue Title</label><div class="input-wrap"><i class="ri-tools-line"></i><input type="text" placeholder="e.g. AC not cooling"></div></div>
+    <div class="form-group"><label>Room / Area</label><div class="input-wrap"><i class="ri-hotel-bed-line"></i><input type="text" placeholder="e.g. Room 112"></div></div>
+    <div class="form-group"><label>Priority</label><div class="input-wrap"><i class="ri-flag-line"></i><select><option>Low</option><option>Medium</option><option>Urgent</option></select></div></div>
+    <div class="form-group"><label>Description</label><div class="input-wrap textarea-wrap"><i class="ri-file-text-line"></i><textarea rows="3" placeholder="Describe the issue..."></textarea></div></div>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelIssue">Cancel</button>
+      <button class="btn-primary"><span class="btn-shine"></span> Report Issue</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById('reportIssueBtn');
+  var modal=document.getElementById('reportIssueModal');
+  var cancel=document.getElementById('cancelIssue');
+  if(btn&&modal&&cancel){
+    btn.addEventListener('click',function(){modal.style.display='flex'});
+    cancel.addEventListener('click',function(){modal.style.display='none'});
+    modal.addEventListener('click',function(e){if(e.target===modal)modal.style.display='none'});
+  }
+})();
+</script>
+</body>
+</html>

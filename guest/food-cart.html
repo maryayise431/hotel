@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Cart — AURUM Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="room-listing.html">Rooms</a></li>
+      <li><a href="restaurant-menu.html">Dining</a></li>
+      <li><a href="login.html" class="btn-login">Sign In <i class="ri-arrow-right-up-line"></i></a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section style="padding:calc(var(--nav-h) + 3rem) clamp(1rem,4vw,3rem) 3rem;max-width:1280px;margin:0 auto">
+  <div class="page-header">
+    <h1>Your Food Cart</h1>
+    <p><a href="restaurant-menu.html" style="color:var(--gold);font-weight:600"><i class="ri-arrow-left-line"></i> Continue browsing menu</a></p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start">
+    <div>
+      <div class="card" style="margin-bottom:1rem">
+        <div style="display:flex;gap:1rem;align-items:center">
+          <div style="width:80px;height:60px;border-radius:8px;overflow:hidden;flex-shrink:0">
+            <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=100&h=70&fit=crop" alt="Jollof Rice" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="flex:1">
+            <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Signature Jollof Rice</h3>
+            <p style="font-size:.78rem;color:var(--text2)">&#8358;6,500 each</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <button class="btn-outline btn-sm" style="padding:4px 10px;min-width:32px" onclick="alert('Quantity decreased')">-</button>
+            <span style="font-family:var(--font-head);font-weight:700;width:24px;text-align:center">2</span>
+            <button class="btn-outline btn-sm" style="padding:4px 10px;min-width:32px" onclick="alert('Quantity increased')">+</button>
+          </div>
+          <strong style="font-family:var(--font-head);color:var(--gold);min-width:70px;text-align:right">&#8358;13,000</strong>
+          <button class="btn-outline btn-sm" style="border-color:var(--error);color:var(--error);padding:4px 10px" onclick="alert('Item removed')"><i class="ri-delete-bin-line"></i></button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <div style="display:flex;gap:1rem;align-items:center">
+          <div style="width:80px;height:60px;border-radius:8px;overflow:hidden;flex-shrink:0">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=100&h=70&fit=crop" alt="Suya" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="flex:1">
+            <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Beef Suya (10 sticks)</h3>
+            <p style="font-size:.78rem;color:var(--text2)">&#8358;7,500 each</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <button class="btn-outline btn-sm" style="padding:4px 10px;min-width:32px" onclick="alert('Quantity decreased')">-</button>
+            <span style="font-family:var(--font-head);font-weight:700;width:24px;text-align:center">1</span>
+            <button class="btn-outline btn-sm" style="padding:4px 10px;min-width:32px" onclick="alert('Quantity increased')">+</button>
+          </div>
+          <strong style="font-family:var(--font-head);color:var(--gold);min-width:70px;text-align:right">&#8358;7,500</strong>
+          <button class="btn-outline btn-sm" style="border-color:var(--error);color:var(--error);padding:4px 10px" onclick="alert('Item removed')"><i class="ri-delete-bin-line"></i></button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem">
+        <div style="display:flex;gap:1rem;align-items:center">
+          <div style="width:80px;height:60px;border-radius:8px;overflow:hidden;flex-shrink:0">
+            <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=100&h=70&fit=crop" alt="Spring Rolls" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="flex:1">
+            <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Chicken Spring Rolls</h3>
+            <p style="font-size:.78rem;color:var(--text2)">&#8358;3,200 each</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <button class="btn-outline btn-sm" style="padding:4px 10px;min-width:32px" onclick="alert('Quantity decreased')">-</button>
+            <span style="font-family:var(--font-head);font-weight:700;width:24px;text-align:center">2</span>
+            <button class="btn-outline btn-sm" style="padding:4px 10px;min-width:32px" onclick="alert('Quantity increased')">+</button>
+          </div>
+          <strong style="font-family:var(--font-head);color:var(--gold);min-width:70px;text-align:right">&#8358;6,400</strong>
+          <button class="btn-outline btn-sm" style="border-color:var(--error);color:var(--error);padding:4px 10px" onclick="alert('Item removed')"><i class="ri-delete-bin-line"></i></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:1rem;align-items:center">
+          <div style="width:80px;height:60px;border-radius:8px;overflow:hidden;flex-shrink:0">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100&h=70&fit=crop" alt="Plantain Chips" style="width:100%;height:100%;object-fit:cover"/>
+          </div>
+          <div style="flex:1">
+            <h3 style="font-family:var(--font-head);font-size:.9rem;font-weight:700">Spiced Plantain Chips</h3>
+            <p style="font-size:.78rem;color:var(--text2)">&#8358;2,500 each</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <button class="btn-outline btn-sm" style="padding:4px 10px;min-width:32px" onclick="alert('Quantity decreased')">-</button>
+            <span style="font-family:var(--font-head);font-weight:700;width:24px;text-align:center">1</span>
+            <button class="btn-outline btn-sm" style="padding:4px 10px;min-width:32px" onclick="alert('Quantity increased')">+</button>
+          </div>
+          <strong style="font-family:var(--font-head);color:var(--gold);min-width:70px;text-align:right">&#8358;2,500</strong>
+          <button class="btn-outline btn-sm" style="border-color:var(--error);color:var(--error);padding:4px 10px" onclick="alert('Item removed')"><i class="ri-delete-bin-line"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="position:sticky;top:calc(var(--nav-h) + 1rem)">
+        <div class="card-header">
+          <span class="card-title">Order Summary</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.7rem;font-size:.85rem">
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Subtotal (6 items)</span><strong>&#8358;29,400</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Service Charge (5%)</span><strong>&#8358;1,470</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">VAT (7.5%)</span><strong>&#8358;2,205</strong></div>
+          <hr style="border:none;border-top:1px solid var(--border)"/>
+          <div style="display:flex;justify-content:space-between;font-size:1rem"><span style="font-weight:700">Total</span><strong style="font-family:var(--font-head);color:var(--gold);font-size:1.2rem">&#8358;33,075</strong></div>
+        </div>
+
+        <div class="form-group" style="margin-top:1rem">
+          <label>Delivery Location</label>
+          <div class="input-wrap">
+            <i class="ri-map-pin-line"></i>
+            <select>
+              <option>Room 1402 - Lagos</option>
+              <option>Room 805 - Lagos</option>
+              <option>Poolside - Lagos</option>
+              <option>Lobby Lounge - Lagos</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Instructions</label>
+          <div class="input-wrap textarea-wrap">
+            <i class="ri-message-line"></i>
+            <textarea rows="2" placeholder="Any dietary preferences or notes..." style="padding-top:.8rem;resize:vertical"></textarea>
+          </div>
+        </div>
+
+        <a href="food-order-tracking.html" class="btn-primary full-w">Place Order &#8358;33,075 <i class="ri-arrow-right-up-line"></i><span class="btn-shine"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark"><span class="logo-diamond"></span></div>
+        <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+      </a>
+      <p>Where luxury meets tomorrow. AURUM Hotels — Nigeria's premier five-star hospitality brand since 2004.</p>
+      <div class="footer-portals">
+        <a href="room-listing.html"><i class="ri-hotel-bed-line"></i> Browse Rooms</a>
+        <a href="login.html"><i class="ri-calendar-check-line"></i> My Bookings</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Hotel</h5>
+      <ul><li><a href="room-listing.html">Rooms &amp; Suites</a></li><li><a href="restaurant-menu.html">Dining</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Reservations</h5>
+      <ul><li><a href="room-listing.html">Book Now</a></li><li><a href="login.html">My Bookings</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Account</h5>
+      <ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 AURUM Hotels Nigeria. All rights reserved.</p>
+    <p class="ft-mono">Luxury Hospitality &middot; Lagos &middot; Abuja &middot; Port Harcourt</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

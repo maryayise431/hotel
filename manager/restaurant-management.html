@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Management — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Amara M. <span class="role-badge role-manager">Manager</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="dash-section-header">
+      <h2 class="dash-section-title" style="font-size:1.3rem">Restaurant Management</h2>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon gold"><i class="ri-shopping-cart-line"></i></div>
+          <span class="dash-stat-change up">+15%</span>
+        </div>
+        <div class="dash-stat-num">86</div>
+        <div class="dash-stat-label">Today's Orders</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon blue"><i class="ri-money-dollar-circle-line"></i></div>
+          <span class="dash-stat-change up">+12%</span>
+        </div>
+        <div class="dash-stat-num">&#8358;1.2M</div>
+        <div class="dash-stat-label">Revenue Today</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon green"><i class="ri-funds-line"></i></div>
+          <span class="dash-stat-change up">+8%</span>
+        </div>
+        <div class="dash-stat-num">&#8358;14,200</div>
+        <div class="dash-stat-label">Avg Order</div>
+      </div>
+    </div>
+
+    <div class="reports-grid">
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Top Selling Items Today</h3></div>
+        <table class="data-table">
+          <thead><tr><th>Item</th><th>Qty</th><th>Revenue</th></tr></thead>
+          <tbody>
+            <tr><td>Jollof Rice &amp; Chicken</td><td>28</td><td>&#8358;308,000</td></tr>
+            <tr><td>Grilled Tilapia</td><td>22</td><td>&#8358;198,000</td></tr>
+            <tr><td>Egusi Soup &amp; Pounded Yam</td><td>18</td><td>&#8358;162,000</td></tr>
+            <tr><td>Pepper Soup</td><td>15</td><td>&#8358;112,500</td></tr>
+            <tr><td>Suya Platter</td><td>12</td><td>&#8358;144,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="report-card">
+        <div class="card-header"><h3 class="card-title">Staff Schedule Today</h3></div>
+        <table class="data-table">
+          <thead><tr><th>Staff</th><th>Role</th><th>Shift</th></tr></thead>
+          <tbody>
+            <tr><td>Emeka E.</td><td>Head Chef</td><td>7am – 3pm</td></tr>
+            <tr><td>Blessing A.</td><td>Sous Chef</td><td>7am – 3pm</td></tr>
+            <tr><td>Fatima U.</td><td>Server</td><td>7am – 3pm</td></tr>
+            <tr><td>Aisha B.</td><td>Server</td><td>3pm – 11pm</td></tr>
+            <tr><td>Chidi O.</td><td>Kitchen Hand</td><td>3pm – 11pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="report-card full">
+        <div class="card-header"><h3 class="card-title">Upcoming Reservations</h3></div>
+        <table class="data-table">
+          <thead><tr><th>Guest</th><th>Party Size</th><th>Date</th><th>Time</th><th>Table</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Chief O. Adeyemi</td><td>6</td><td>Jun 11</td><td>7:30 PM</td><td>VIP 1</td><td><span class="badge badge-available">Confirmed</span></td></tr>
+            <tr><td>Dr. N. Eze</td><td>4</td><td>Jun 11</td><td>8:00 PM</td><td>Table 5</td><td><span class="badge badge-available">Confirmed</span></td></tr>
+            <tr><td>Mrs. T. Balogun</td><td>8</td><td>Jun 12</td><td>6:30 PM</td><td>VIP 2</td><td><span class="badge badge-pending">Pending</span></td></tr>
+            <tr><td>Mr. K. Okonkwo</td><td>2</td><td>Jun 12</td><td>7:00 PM</td><td>Table 3</td><td><span class="badge badge-available">Confirmed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

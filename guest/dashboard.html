@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — AURUM Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/guest.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="room-listing.html">Rooms</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="active-bookings.html">My Bookings</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Chidi O.</span>
+      <button class="hamburger" id="guestHamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="guest-dash-layout">
+  <aside class="guest-sidebar" id="guestSidebar">
+    <div class="guest-sidebar-header">
+      <span class="guest-sidebar-title">Menu</span>
+      <button id="guestSidebarClose"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="guest-sidebar-nav">
+      <a href="dashboard.html" class="guest-sidebar-item" data-nav="dashboard"><i class="ri-dashboard-line"></i><span>Dashboard</span></a>
+      <a href="active-bookings.html" class="guest-sidebar-item" data-nav="bookings"><i class="ri-calendar-check-line"></i><span>My Bookings</span></a>
+      <a href="#" class="guest-sidebar-item"><i class="ri-heart-line"></i><span>Favorites</span></a>
+      <a href="notifications.html" class="guest-sidebar-item" data-nav="notifications"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <hr class="gs-divider">
+      <a href="#" class="guest-sidebar-item guest-sidebar-logout" id="guestLogoutTrigger"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="guest-main-content">
+
+    <div class="dash-welcome">
+      <h1>Good evening, Chidi.</h1>
+      <p style="margin-bottom:0">Gold Member &middot; 12,450 AURUM Points</p>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon gold"><i class="ri-hotel-bed-line"></i></div>
+          <span class="dash-stat-change up">Active</span>
+        </div>
+        <div class="dash-stat-num">1</div>
+        <div class="dash-stat-label">Active Stay</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon blue"><i class="ri-calendar-line"></i></div>
+          <span class="dash-stat-change up">+2</span>
+        </div>
+        <div class="dash-stat-num">3</div>
+        <div class="dash-stat-label">Upcoming Bookings</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon green"><i class="ri-checkbox-line"></i></div>
+          <span class="dash-stat-change up">+2</span>
+        </div>
+        <div class="dash-stat-num">8</div>
+        <div class="dash-stat-label">Completed Stays</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon gold"><i class="ri-star-line"></i></div>
+          <span class="dash-stat-change up">Gold</span>
+        </div>
+        <div class="dash-stat-num">12,450</div>
+        <div class="dash-stat-label">Loyalty Points</div>
+      </div>
+    </div>
+
+    <div class="gd-card" style="margin-bottom:1.5rem">
+      <div class="gd-card-header">
+        <strong style="font-family:var(--font-head);font-size:.95rem;font-weight:800">Book a Room</strong>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+        <label class="br-toggle">
+          <input type="checkbox" class="br-checkbox" id="brToggle" style="accent-color:var(--gold)"/>
+          <span class="br-label">Quick search available rooms</span>
+        </label>
+        <div class="br-rooms" style="display:flex;gap:.5rem;flex:1;align-items:center;flex-wrap:wrap">
+          <div class="input-wrap" style="flex:1;min-width:140px">
+            <i class="ri-calendar-line"></i>
+            <input type="date" value="2026-06-20"/>
+          </div>
+          <div class="input-wrap" style="flex:1;min-width:140px">
+            <i class="ri-calendar-line"></i>
+            <input type="date" value="2026-06-23"/>
+          </div>
+          <a href="room-listing.html" class="btn-primary btn-sm">Search <span class="btn-shine"></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gd-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:start">
+      <div>
+        <div class="gd-card" style="margin-bottom:1.5rem">
+          <div class="gd-card-header">
+            <strong style="font-family:var(--font-head);font-size:.95rem;font-weight:800">Active Bookings</strong>
+            <a href="active-bookings.html" style="font-size:.78rem;color:var(--gold);font-weight:600">View All</a>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Reference</th><th>Room</th><th>Dates</th><th>Status</th><th>Amount</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:600;font-family:var(--font-mono);font-size:.78rem">AUR-20260611-2847</td>
+                <td>Presidential Suite</td>
+                <td>20 Jun - 23 Jun</td>
+                <td><span class="badge badge-pending">Confirmed</span></td>
+                <td>&#8358;849,250</td>
+                <td><a href="active-bookings.html" class="btn-primary btn-sm">View</a></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;font-family:var(--font-mono);font-size:.78rem">AUR-20260605-1932</td>
+                <td>Executive Room</td>
+                <td>05 Jun - 08 Jun</td>
+                <td><span class="badge badge-checked_in">Checked In</span></td>
+                <td>&#8358;502,500</td>
+                <td><a href="active-bookings.html" class="btn-primary btn-sm">View</a></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;font-family:var(--font-mono);font-size:.78rem">AUR-20260601-4512</td>
+                <td>Deluxe Room</td>
+                <td>01 Jun - 03 Jun</td>
+                <td><span class="badge badge-checked_out">Checked Out</span></td>
+                <td>&#8358;221,125</td>
+                <td><a href="booking-history.html" class="btn-outline btn-sm">History</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gd-card">
+          <div class="gd-card-header">
+            <strong style="font-family:var(--font-head);font-size:.95rem;font-weight:800">Quick Actions</strong>
+          </div>
+          <div class="quick-actions">
+            <a href="booking.html" class="quick-action"><i class="ri-calendar-check-line"></i> Book a Room</a>
+            <a href="restaurant-menu.html" class="quick-action"><i class="ri-restaurant-line"></i> Order Food</a>
+            <a href="invoices.html" class="quick-action"><i class="ri-file-text-line"></i> View Invoices</a>
+            <a href="profile.html" class="quick-action"><i class="ri-user-settings-line"></i> My Profile</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="gd-card" style="margin-bottom:1.5rem">
+          <div class="gd-card-header">
+            <strong style="font-family:var(--font-head);font-size:.95rem;font-weight:800">Notifications</strong>
+            <a href="notifications.html" style="font-size:.78rem;color:var(--gold);font-weight:600">View All</a>
+          </div>
+          <div class="gd-noti-item" style="display:flex;gap:.6rem;padding:.6rem 0;border-bottom:1px solid var(--border);align-items:flex-start">
+            <div style="width:32px;height:32px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;color:var(--success);flex-shrink:0"><i class="ri-check-line"></i></div>
+            <div><strong style="font-size:.82rem;display:block">Booking Confirmed</strong><span style="font-size:.75rem;color:var(--text3)">Presidential Suite &bull; 20-23 Jun</span></div>
+          </div>
+          <div class="gd-noti-item" style="display:flex;gap:.6rem;padding:.6rem 0;border-bottom:1px solid var(--border);align-items:flex-start">
+            <div style="width:32px;height:32px;border-radius:50%;background:#e3f2fd;display:flex;align-items:center;justify-content:center;color:var(--info);flex-shrink:0"><i class="ri-information-line"></i></div>
+            <div><strong style="font-size:.82rem;display:block">Check-in Reminder</strong><span style="font-size:.75rem;color:var(--text3)">Executive Room &bull; 05 Jun</span></div>
+          </div>
+          <div class="gd-noti-item" style="display:flex;gap:.6rem;padding:.6rem 0;align-items:flex-start">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0"><i class="ri-gift-line"></i></div>
+            <div><strong style="font-size:.82rem;display:block">Special Offer</strong><span style="font-size:.75rem;color:var(--text3)">30% off weekend stays this June</span></div>
+          </div>
+        </div>
+
+        <div class="gd-card">
+          <div class="gd-card-header">
+            <strong style="font-family:var(--font-head);font-size:.95rem;font-weight:800">Recommended</strong>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <div style="display:flex;gap:.6rem;align-items:center">
+              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=60&h=45&fit=crop" alt="Executive" style="width:60px;height:45px;border-radius:6px;object-fit:cover;flex-shrink:0"/>
+              <div style="flex:1"><strong style="font-size:.82rem;display:block">Executive Room</strong><span style="font-size:.72rem;color:var(--text3)">&#8358;150,000/night</span></div>
+              <a href="room-details.html" style="font-size:.75rem;color:var(--gold);font-weight:600">View</a>
+            </div>
+            <div style="display:flex;gap:.6rem;align-items:center">
+              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=60&h=45&fit=crop" alt="Family Suite" style="width:60px;height:45px;border-radius:6px;object-fit:cover;flex-shrink:0"/>
+              <div style="flex:1"><strong style="font-size:.82rem;display:block">Family Suite</strong><span style="font-size:.72rem;color:var(--text3)">&#8358;180,000/night</span></div>
+              <a href="room-details.html" style="font-size:.75rem;color:var(--gold);font-weight:600">View</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="gs-modal-overlay" id="gsLogoutModal" style="display:none">
+  <div class="gs-modal-card">
+    <div class="gs-modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM guest dashboard.</p>
+    <div class="gs-modal-actions">
+      <button class="btn-outline" id="gsCancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark"><span class="logo-diamond"></span></div>
+        <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+      </a>
+      <p>Where luxury meets tomorrow. AURUM Hotels — Nigeria's premier five-star hospitality brand since 2004.</p>
+      <div class="footer-portals">
+        <a href="room-listing.html"><i class="ri-hotel-bed-line"></i> Browse Rooms</a>
+        <a href="login.html"><i class="ri-calendar-check-line"></i> My Bookings</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Hotel</h5>
+      <ul><li><a href="room-listing.html">Rooms &amp; Suites</a></li><li><a href="restaurant-menu.html">Dining</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Reservations</h5>
+      <ul><li><a href="room-listing.html">Book Now</a></li><li><a href="login.html">My Bookings</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Account</h5>
+      <ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 AURUM Hotels Nigeria. All rights reserved.</p>
+    <p class="ft-mono">Luxury Hospitality &middot; Lagos &middot; Abuja &middot; Port Harcourt</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script>
+(function(){
+  var sidebar=document.getElementById('guestSidebar');
+  var hamburger=document.getElementById('guestHamburger');
+  var closeBtn=document.getElementById('guestSidebarClose');
+  if(!sidebar||!hamburger)return;
+  function isMobile(){return window.innerWidth<=768}
+  function openSidebar(){sidebar.classList.add('open');hamburger.classList.add('open');document.body.classList.add('guest-sidebar-open')}
+  function closeSidebar(){sidebar.classList.remove('open');hamburger.classList.remove('open');document.body.classList.remove('guest-sidebar-open')}
+  hamburger.addEventListener('click',function(e){e.stopPropagation();if(sidebar.classList.contains('open')){closeSidebar();return}openSidebar();if(!isMobile()){sidebar.classList.toggle('collapsed')}});
+  if(closeBtn)closeBtn.addEventListener('click',closeSidebar);
+  document.addEventListener('click',function(e){if(sidebar.classList.contains('open')&&!sidebar.contains(e.target)&&!hamburger.contains(e.target)){closeSidebar()}});
+  var trigger=document.getElementById('guestLogoutTrigger');
+  var modal=document.getElementById('gsLogoutModal');
+  var cancel=document.getElementById('gsCancelLogout');
+  if(trigger&&modal&&cancel){trigger.addEventListener('click',function(e){e.preventDefault();modal.style.display='flex'});cancel.addEventListener('click',function(){modal.style.display='none'});modal.addEventListener('click',function(e){if(e.target===modal)modal.style.display='none'})}
+})();
+</script>
+
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

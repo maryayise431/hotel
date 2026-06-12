@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room Availability — AURUM Hotels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info">
+        <i class="ri-user-3-line"></i>
+        Fatima K.
+        <span class="role-badge role-receptionist">Receptionist</span>
+      </span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-status.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="booking-creation.html" class="dash-menu-item"><i class="ri-add-circle-line"></i><span>New Booking</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="page-header">
+      <h1>Room Availability</h1>
+      <p>View room status across all floors — 14 rooms currently available</p>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem">
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
+        <div class="form-group" style="margin-bottom:0;min-width:200px">
+          <label>Floor</label>
+          <div class="input-wrap">
+            <i class="ri-building-line"></i>
+            <select id="filterFloor" onchange="filterRooms()">
+              <option data-value="">All Floors</option>
+              <option data-value="1">1st Floor (101-112)</option>
+              <option data-value="2">2nd Floor (201-212)</option>
+              <option data-value="3">3rd Floor (301-312)</option>
+              <option data-value="4">4th Floor (401-412)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;min-width:200px">
+          <label>Room Type</label>
+          <div class="input-wrap">
+            <i class="ri-hotel-bed-line"></i>
+            <select id="filterType" onchange="filterRooms()">
+              <option data-value="">All Types</option>
+              <option data-value="Standard">Standard</option>
+              <option data-value="Deluxe">Deluxe</option>
+              <option data-value="Executive">Executive</option>
+              <option data-value="Suite">Suite</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;min-width:200px">
+          <label>Status</label>
+          <div class="input-wrap">
+            <i class="ri-filter-2-line"></i>
+            <select id="filterStatus" onchange="filterRooms()">
+              <option data-value="">All Status</option>
+              <option data-value="Available">Available</option>
+              <option data-value="Occupied">Occupied</option>
+              <option data-value="Reserved">Reserved</option>
+              <option data-value="Maintenance">Maintenance</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-section">
+      <h3 class="dash-section-title">1st Floor</h3>
+      <div class="dash-room-grid" style="margin-bottom:2rem">
+        <div class="dash-room-card" data-floor="1" data-type="Standard" data-status="Available"><div class="dash-room-num">101</div><div class="dash-room-type">Standard</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Standard" data-status="Check-In"><div class="dash-room-num">102</div><div class="dash-room-type">Standard</div><span class="badge badge-checked_in">Check-In</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Standard" data-status="Available"><div class="dash-room-num">103</div><div class="dash-room-type">Standard</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Deluxe" data-status="Occupied"><div class="dash-room-num">104</div><div class="dash-room-type">Deluxe</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Deluxe" data-status="Available"><div class="dash-room-num">105</div><div class="dash-room-type">Deluxe</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Deluxe" data-status="Maintenance"><div class="dash-room-num">106</div><div class="dash-room-type">Deluxe</div><span class="badge badge-maintenance">Maintenance</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Executive" data-status="Occupied"><div class="dash-room-num">107</div><div class="dash-room-type">Executive</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Executive" data-status="Reserved"><div class="dash-room-num">108</div><div class="dash-room-type">Executive</div><span class="badge badge-reserved">Reserved</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Executive" data-status="Available"><div class="dash-room-num">109</div><div class="dash-room-type">Executive</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Suite" data-status="Occupied"><div class="dash-room-num">110</div><div class="dash-room-type">Suite</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Suite" data-status="Available"><div class="dash-room-num">111</div><div class="dash-room-type">Suite</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="1" data-type="Suite" data-status="Reserved"><div class="dash-room-num">112</div><div class="dash-room-type">Suite</div><span class="badge badge-reserved">Reserved</span></div>
+      </div>
+
+      <h3 class="dash-section-title">2nd Floor</h3>
+      <div class="dash-room-grid" style="margin-bottom:2rem">
+        <div class="dash-room-card" data-floor="2" data-type="Standard" data-status="Check-In"><div class="dash-room-num">201</div><div class="dash-room-type">Standard</div><span class="badge badge-checked_in">Check-In</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Standard" data-status="Occupied"><div class="dash-room-num">202</div><div class="dash-room-type">Standard</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Standard" data-status="Available"><div class="dash-room-num">203</div><div class="dash-room-type">Standard</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Deluxe" data-status="Available"><div class="dash-room-num">204</div><div class="dash-room-type">Deluxe</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Deluxe" data-status="Occupied"><div class="dash-room-num">205</div><div class="dash-room-type">Deluxe</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Deluxe" data-status="Available"><div class="dash-room-num">206</div><div class="dash-room-type">Deluxe</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Executive" data-status="Reserved"><div class="dash-room-num">207</div><div class="dash-room-type">Executive</div><span class="badge badge-reserved">Reserved</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Executive" data-status="Available"><div class="dash-room-num">208</div><div class="dash-room-type">Executive</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Executive" data-status="Occupied"><div class="dash-room-num">209</div><div class="dash-room-type">Executive</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Suite" data-status="Check-Out"><div class="dash-room-num">210</div><div class="dash-room-type">Suite</div><span class="badge badge-checked_out">Check-Out</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Suite" data-status="Available"><div class="dash-room-num">211</div><div class="dash-room-type">Suite</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="2" data-type="Suite" data-status="Occupied"><div class="dash-room-num">212</div><div class="dash-room-type">Suite</div><span class="badge badge-occupied">Occupied</span></div>
+      </div>
+
+      <h3 class="dash-section-title">3rd Floor</h3>
+      <div class="dash-room-grid" style="margin-bottom:2rem">
+        <div class="dash-room-card" data-floor="3" data-type="Standard" data-status="Check-In"><div class="dash-room-num">301</div><div class="dash-room-type">Standard</div><span class="badge badge-checked_in">Check-In</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Standard" data-status="Available"><div class="dash-room-num">302</div><div class="dash-room-type">Standard</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Standard" data-status="Occupied"><div class="dash-room-num">303</div><div class="dash-room-type">Standard</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Deluxe" data-status="Available"><div class="dash-room-num">304</div><div class="dash-room-type">Deluxe</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Deluxe" data-status="Reserved"><div class="dash-room-num">305</div><div class="dash-room-type">Deluxe</div><span class="badge badge-reserved">Reserved</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Deluxe" data-status="Maintenance"><div class="dash-room-num">306</div><div class="dash-room-type">Deluxe</div><span class="badge badge-maintenance">Maintenance</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Executive" data-status="Available"><div class="dash-room-num">307</div><div class="dash-room-type">Executive</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Executive" data-status="Occupied"><div class="dash-room-num">308</div><div class="dash-room-type">Executive</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Executive" data-status="Available"><div class="dash-room-num">309</div><div class="dash-room-type">Executive</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Suite" data-status="Available"><div class="dash-room-num">310</div><div class="dash-room-type">Suite</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Suite" data-status="Occupied"><div class="dash-room-num">311</div><div class="dash-room-type">Suite</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="3" data-type="Suite" data-status="Reserved"><div class="dash-room-num">312</div><div class="dash-room-type">Suite</div><span class="badge badge-reserved">Reserved</span></div>
+      </div>
+
+      <h3 class="dash-section-title">4th Floor</h3>
+      <div class="dash-room-grid">
+        <div class="dash-room-card" data-floor="4" data-type="Standard" data-status="Occupied"><div class="dash-room-num">401</div><div class="dash-room-type">Standard</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Standard" data-status="Available"><div class="dash-room-num">402</div><div class="dash-room-type">Standard</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Standard" data-status="Available"><div class="dash-room-num">403</div><div class="dash-room-type">Standard</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Deluxe" data-status="Reserved"><div class="dash-room-num">404</div><div class="dash-room-type">Deluxe</div><span class="badge badge-reserved">Reserved</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Deluxe" data-status="Occupied"><div class="dash-room-num">405</div><div class="dash-room-type">Deluxe</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Deluxe" data-status="Available"><div class="dash-room-num">406</div><div class="dash-room-type">Deluxe</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Executive" data-status="Available"><div class="dash-room-num">407</div><div class="dash-room-type">Executive</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Executive" data-status="Occupied"><div class="dash-room-num">408</div><div class="dash-room-type">Executive</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Executive" data-status="Check-In"><div class="dash-room-num">409</div><div class="dash-room-type">Executive</div><span class="badge badge-checked_in">Check-In</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Suite" data-status="Available"><div class="dash-room-num">410</div><div class="dash-room-type">Suite</div><span class="badge badge-available">Available</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Suite" data-status="Occupied"><div class="dash-room-num">411</div><div class="dash-room-type">Suite</div><span class="badge badge-occupied">Occupied</span></div>
+        <div class="dash-room-card" data-floor="4" data-type="Suite" data-status="Available"><div class="dash-room-num">412</div><div class="dash-room-type">Suite</div><span class="badge badge-available">Available</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+
+<script>
+function filterRooms(){
+  var floor = document.getElementById('filterFloor').value;
+  var type = document.getElementById('filterType').value;
+  var status = document.getElementById('filterStatus').value;
+  var cards = document.querySelectorAll('.dash-room-card');
+  cards.forEach(function(c){
+    var cf = c.getAttribute('data-floor')||'';
+    var ct = c.getAttribute('data-type')||'';
+    var cs = c.getAttribute('data-status')||'';
+    var show = (!floor||cf===floor) && (!type||ct===type) && (!status||cs===status);
+    c.style.display = show ? '' : 'none';
+  });
+  var sections = document.querySelectorAll('.dash-section');
+  sections.forEach(function(s){
+    var visCards = s.querySelectorAll('.dash-room-card[style*="display: none"]');
+    var totalCards = s.querySelectorAll('.dash-room-card').length;
+    if (visCards.length === totalCards) {
+      s.style.display = 'none';
+    } else {
+      s.style.display = '';
+    }
+  });
+}
+</script></body>
+</html>

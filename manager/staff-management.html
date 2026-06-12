@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Management — AURUM Hotels Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,.5);
+  display:flex; align-items:center; justify-content:center;
+  z-index:2000; backdrop-filter:blur(4px);
+  padding:1rem;
+}
+.modal-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:2rem;
+  max-width:520px;
+  width:100%;
+  box-shadow:var(--shadow-lg);
+}
+.modal-card h3 { font-family:var(--font-head); font-weight:800; font-size:1.1rem; margin-bottom:1.2rem; }
+.modal-actions { display:flex; gap:.8rem; justify-content:flex-end; margin-top:1rem; }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Amara M. <span class="role-badge role-manager">Manager</span></span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-inventory.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="room-categories.html" class="dash-menu-item"><i class="ri-add-box-line"></i><span>Add Room</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="performance-dashboard.html" class="dash-menu-item"><i class="ri-bar-chart-box-line"></i><span>Reports</span></a>
+      <a href="occupancy-reports.html" class="dash-menu-item"><i class="ri-pie-chart-line"></i><span>Occupancy</span></a>
+      <a href="customer-analytics.html" class="dash-menu-item"><i class="ri-group-line"></i><span>Customers</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="dash-section-header">
+      <h2 class="dash-section-title" style="font-size:1.3rem">Staff Management</h2>
+      <button class="btn-primary btn-sm" id="addStaffBtn"><span class="btn-shine"></span><i class="ri-add-line"></i> Add Staff</button>
+    </div>
+
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Phone</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td>Amara M.</td><td>amara@aurum.ng</td><td><span class="role-badge role-manager">Manager</span></td><td>Management</td><td>+234 801 234 5678</td><td><span class="badge badge-available">Active</span></td><td>Just now</td><td><button class="btn-outline btn-sm">Edit</button></td></tr>
+          <tr><td>Kelechi N.</td><td>kelechi@aurum.ng</td><td><span class="role-badge role-receptionist">Receptionist</span></td><td>Front Desk</td><td>+234 802 345 6789</td><td><span class="badge badge-available">Active</span></td><td>2 hours ago</td><td><button class="btn-outline btn-sm">Edit</button></td></tr>
+          <tr><td>Fatima U.</td><td>fatima@aurum.ng</td><td><span class="role-badge role-receptionist">Receptionist</span></td><td>Front Desk</td><td>+234 803 456 7890</td><td><span class="badge badge-available">Active</span></td><td>1 hour ago</td><td><button class="btn-outline btn-sm">Edit</button></td></tr>
+          <tr><td>Chidi O.</td><td>chidi@aurum.ng</td><td><span class="role-badge role-receptionist">Receptionist</span></td><td>Housekeeping</td><td>+234 804 567 8901</td><td><span class="badge badge-available">Active</span></td><td>3 hours ago</td><td><button class="btn-outline btn-sm">Edit</button></td></tr>
+          <tr><td>Aisha B.</td><td>aisha@aurum.ng</td><td><span class="role-badge role-receptionist">Receptionist</span></td><td>Housekeeping</td><td>+234 805 678 9012</td><td><span class="badge badge-occupied">On Leave</span></td><td>2 days ago</td><td><button class="btn-outline btn-sm">Edit</button></td></tr>
+          <tr><td>Emeka E.</td><td>emeka@aurum.ng</td><td><span class="role-badge role-receptionist">Receptionist</span></td><td>Kitchen</td><td>+234 806 789 0123</td><td><span class="badge badge-available">Active</span></td><td>30 mins ago</td><td><button class="btn-outline btn-sm">Edit</button></td></tr>
+          <tr><td>Blessing A.</td><td>blessing@aurum.ng</td><td><span class="role-badge role-receptionist">Receptionist</span></td><td>Kitchen</td><td>+234 807 890 1234</td><td><span class="badge badge-available">Active</span></td><td>1 hour ago</td><td><button class="btn-outline btn-sm">Edit</button></td></tr>
+          <tr><td>Tunde B.</td><td>tunde@aurum.ng</td><td><span class="role-badge role-receptionist">Receptionist</span></td><td>Maintenance</td><td>+234 808 901 2345</td><td><span class="badge badge-available">Active</span></td><td>4 hours ago</td><td><button class="btn-outline btn-sm">Edit</button></td></tr>
+          <tr><td>Ngozi C.</td><td>ngozi@aurum.ng</td><td><span class="role-badge role-receptionist">Receptionist</span></td><td>Front Desk</td><td>+234 809 012 3456</td><td><span class="badge badge-maintenance">Inactive</span></td><td>5 days ago</td><td><button class="btn-outline btn-sm">Edit</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="addStaffModal" style="display:none">
+  <div class="modal-card">
+    <h3>Add Staff Member</h3>
+    <div class="grid-2">
+      <div class="form-group"><label>First Name</label><div class="input-wrap"><i class="ri-user-line"></i><input type="text" placeholder="First name"></div></div>
+      <div class="form-group"><label>Last Name</label><div class="input-wrap"><i class="ri-user-line"></i><input type="text" placeholder="Last name"></div></div>
+    </div>
+    <div class="form-group"><label>Email</label><div class="input-wrap"><i class="ri-mail-line"></i><input type="email" placeholder="email@aurum.ng"></div></div>
+    <div class="form-group"><label>Phone</label><div class="input-wrap"><i class="ri-phone-line"></i><input type="tel" placeholder="+234 801 234 5678"></div></div>
+    <div class="grid-2">
+      <div class="form-group"><label>Role</label><div class="input-wrap"><i class="ri-shield-user-line"></i><select><option>Staff</option><option>Receptionist</option><option>Manager</option></select></div></div>
+      <div class="form-group"><label>Department</label><div class="input-wrap"><i class="ri-building-line"></i><select><option>Front Desk</option><option>Housekeeping</option><option>Kitchen</option><option>Maintenance</option></select></div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelStaff">Cancel</button>
+      <button class="btn-primary"><span class="btn-shine"></span> Add Staff</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById('addStaffBtn');
+  var modal=document.getElementById('addStaffModal');
+  var cancel=document.getElementById('cancelStaff');
+  if(btn&&modal&&cancel){
+    btn.addEventListener('click',function(){modal.style.display='flex'});
+    cancel.addEventListener('click',function(){modal.style.display='none'});
+    modal.addEventListener('click',function(e){if(e.target===modal)modal.style.display='none'});
+  }
+})();
+</script>
+</body>
+</html>

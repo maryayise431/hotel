@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booking History — AURUM Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/components.css"/>
+  <link rel="stylesheet" href="../css/guest.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="room-listing.html">Rooms</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="active-bookings.html">My Bookings</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="dash-user-info"><i class="ri-user-3-line"></i> Chidi O.</span>
+      <button class="hamburger" id="guestHamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="guest-dash-layout">
+  <aside class="guest-sidebar" id="guestSidebar">
+    <div class="guest-sidebar-header">
+      <span class="guest-sidebar-title">Menu</span>
+      <button id="guestSidebarClose"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="guest-sidebar-nav">
+      <a href="dashboard.html" class="guest-sidebar-item" data-nav="dashboard"><i class="ri-dashboard-line"></i><span>Dashboard</span></a>
+      <a href="active-bookings.html" class="guest-sidebar-item" data-nav="bookings"><i class="ri-calendar-check-line"></i><span>My Bookings</span></a>
+      <a href="#" class="guest-sidebar-item"><i class="ri-heart-line"></i><span>Favorites</span></a>
+      <a href="notifications.html" class="guest-sidebar-item" data-nav="notifications"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <hr class="gs-divider">
+      <a href="#" class="guest-sidebar-item guest-sidebar-logout" id="guestLogoutTrigger"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="guest-main-content">
+
+    <div class="page-header">
+      <h1>Booking History</h1>
+      <p>View all your past reservations</p>
+    </div>
+
+    <div style="display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <button class="req-tab active">All</button>
+      <button class="req-tab">Completed</button>
+      <button class="req-tab">Cancelled</button>
+      <button class="req-tab">No Show</button>
+    </div>
+
+    <div class="card" style="overflow-x:auto">
+      <table class="data-table">
+        <thead><tr><th>Reference</th><th>Room</th><th>Dates</th><th>Status</th><th>Amount</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="font-family:var(--font-mono);font-weight:600">AUR-20260601-4512</td>
+            <td>Deluxe Room <span style="display:block;font-size:.72rem;color:var(--text3)">Lagos</span></td>
+            <td>01 Jun - 03 Jun 2026</td>
+            <td><span class="badge badge-checked_out">Checked Out</span></td>
+            <td>&#8358;221,125</td>
+            <td><a href="#" class="btn-outline btn-sm" onclick="alert('Re-booking...');return false">Re-book</a></td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--font-mono);font-weight:600">AUR-20260515-3201</td>
+            <td>Standard Room <span style="display:block;font-size:.72rem;color:var(--text3)">Abuja</span></td>
+            <td>15 May - 17 May 2026</td>
+            <td><span class="badge badge-cancelled">Cancelled</span></td>
+            <td>&#8358;118,250</td>
+            <td><a href="#" class="btn-outline btn-sm" onclick="alert('Re-booking...');return false">Re-book</a></td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--font-mono);font-weight:600">AUR-20260501-8923</td>
+            <td>Executive Room <span style="display:block;font-size:.72rem;color:var(--text3)">Lagos</span></td>
+            <td>01 May - 04 May 2026</td>
+            <td><span class="badge badge-checked_out">Checked Out</span></td>
+            <td>&#8358;502,500</td>
+            <td><a href="#" class="btn-outline btn-sm" onclick="alert('Re-booking...');return false">Re-book</a></td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--font-mono);font-weight:600">AUR-20260420-5567</td>
+            <td>Family Suite <span style="display:block;font-size:.72rem;color:var(--text3)">Port Harcourt</span></td>
+            <td>20 Apr - 22 Apr 2026</td>
+            <td><span class="badge badge-checked_out">Checked Out</span></td>
+            <td>&#8358;387,000</td>
+            <td><a href="#" class="btn-outline btn-sm" onclick="alert('Re-booking...');return false">Re-book</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="gs-modal-overlay" id="gsLogoutModal" style="display:none">
+  <div class="gs-modal-card">
+    <div class="gs-modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM guest dashboard.</p>
+    <div class="gs-modal-actions">
+      <button class="btn-outline" id="gsCancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-mark"><span class="logo-diamond"></span></div>
+        <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+      </a>
+      <p>Where luxury meets tomorrow. AURUM Hotels — Nigeria's premier five-star hospitality brand since 2004.</p>
+      <div class="footer-portals">
+        <a href="room-listing.html"><i class="ri-hotel-bed-line"></i> Browse Rooms</a>
+        <a href="login.html"><i class="ri-calendar-check-line"></i> My Bookings</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Hotel</h5>
+      <ul><li><a href="room-listing.html">Rooms &amp; Suites</a></li><li><a href="restaurant-menu.html">Dining</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Reservations</h5>
+      <ul><li><a href="room-listing.html">Book Now</a></li><li><a href="login.html">My Bookings</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Account</h5>
+      <ul><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 AURUM Hotels Nigeria. All rights reserved.</p>
+    <p class="ft-mono">Luxury Hospitality &middot; Lagos &middot; Abuja &middot; Port Harcourt</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script>
+(function(){
+  var sidebar=document.getElementById('guestSidebar');
+  var hamburger=document.getElementById('guestHamburger');
+  var closeBtn=document.getElementById('guestSidebarClose');
+  if(!sidebar||!hamburger)return;
+  function isMobile(){return window.innerWidth<=768}
+  function openSidebar(){sidebar.classList.add('open');hamburger.classList.add('open');document.body.classList.add('guest-sidebar-open')}
+  function closeSidebar(){sidebar.classList.remove('open');hamburger.classList.remove('open');document.body.classList.remove('guest-sidebar-open')}
+  hamburger.addEventListener('click',function(e){e.stopPropagation();if(sidebar.classList.contains('open')){closeSidebar();return}openSidebar();if(!isMobile()){sidebar.classList.toggle('collapsed')}});
+  if(closeBtn)closeBtn.addEventListener('click',closeSidebar);
+  document.addEventListener('click',function(e){if(sidebar.classList.contains('open')&&!sidebar.contains(e.target)&&!hamburger.contains(e.target)){closeSidebar()}});
+  var trigger=document.getElementById('guestLogoutTrigger');
+  var modal=document.getElementById('gsLogoutModal');
+  var cancel=document.getElementById('gsCancelLogout');
+  if(trigger&&modal&&cancel){trigger.addEventListener('click',function(e){e.preventDefault();modal.style.display='flex'});cancel.addEventListener('click',function(){modal.style.display='none'});modal.addEventListener('click',function(e){if(e.target===modal)modal.style.display='none'})}
+})();
+</script>
+
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

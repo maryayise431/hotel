@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Records — AURUM Hotels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav dash-nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark"><span class="logo-diamond"></span></div>
+      <div class="logo-text-wrap"><span class="logo-aurum">AURUM</span><span class="logo-sub">HOTELS</span></div>
+    </a>
+    <div class="nav-actions" style="margin-left:auto;display:flex;align-items:center;gap:.5rem">
+      <span class="dash-user-info">
+        <i class="ri-user-3-line"></i>
+        Fatima K.
+        <span class="role-badge role-receptionist">Receptionist</span>
+      </span>
+      <button class="theme-toggle" id="themeToggle"><i class="ri-sun-line" id="themeIcon"></i></button>
+      <button class="hamburger" id="dashHamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <aside class="dash-sidebar-full" id="dashSidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 1rem .5rem 1rem">
+      <span style="font-family:var(--font-head);font-size:.75rem;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase">Menu</span>
+      <button id="sidebarClose" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1.3rem;padding:4px;display:none"><i class="ri-close-line"></i></button>
+    </div>
+        <nav class="dash-menu">
+      <a href="room-status.html" class="dash-menu-item"><i class="ri-hotel-bed-line"></i><span>Room Status</span></a>
+      <a href="booking-creation.html" class="dash-menu-item"><i class="ri-add-circle-line"></i><span>New Booking</span></a>
+      <a href="reservations.html" class="dash-menu-item"><i class="ri-calendar-check-line"></i><span>Reservations</span></a>
+      <a href="notifications.html" class="dash-menu-item"><i class="ri-notification-3-line"></i><span>Notifications</span></a>
+      <a href="profile.html" class="dash-menu-item"><i class="ri-user-settings-line"></i><span>Profile</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:.8rem 0">
+      <a href="#" class="dash-menu-item" id="logoutTrigger" style="color:var(--error)"><i class="ri-logout-circle-line"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+  <div class="dash-main-content">
+
+    <div class="page-header">
+      <h1>Payment Records</h1>
+      <p>Track all payments, transactions, and refunds</p>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon gold"><i class="ri-money-dollar-circle-line"></i></div>
+        </div>
+        <div class="dash-stat-num">&#8358;1.2M</div>
+        <div class="dash-stat-label">Today</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon blue"><i class="ri-money-dollar-circle-line"></i></div>
+        </div>
+        <div class="dash-stat-num">&#8358;4.8M</div>
+        <div class="dash-stat-label">This Week</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon green"><i class="ri-money-dollar-circle-line"></i></div>
+        </div>
+        <div class="dash-stat-num">&#8358;18.5M</div>
+        <div class="dash-stat-label">This Month</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-header">
+          <div class="dash-stat-icon red"><i class="ri-refund-line"></i></div>
+        </div>
+        <div class="dash-stat-num">&#8358;240K</div>
+        <div class="dash-stat-label">Refunds</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem">
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
+        <div class="form-group" style="margin-bottom:0;min-width:200px">
+          <label>Payment Method</label>
+          <div class="input-wrap">
+            <i class="ri-bank-card-line"></i>
+            <select>
+              <option>All Methods</option>
+              <option>Cash</option>
+              <option>Card</option>
+              <option>Bank Transfer</option>
+              <option>POS</option>
+              <option>Online</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;min-width:200px">
+          <label>Status</label>
+          <div class="input-wrap">
+            <i class="ri-filter-2-line"></i>
+            <select>
+              <option>All</option>
+              <option>Completed</option>
+              <option>Pending</option>
+              <option>Refunded</option>
+              <option>Failed</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead>
+          <tr><th>TXN ID</th><th>Booking Ref</th><th>Guest</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TXN-38421</td><td>BRK-3842</td><td>Chidi Okafor</td><td>&#8358;340,000</td><td>Bank Transfer</td><td>11 Jun 2026</td><td><span class="badge badge-available">Completed</span></td></tr>
+          <tr><td>TXN-29172</td><td>BRK-2917</td><td>Ngozi Eze</td><td>&#8358;210,000</td><td>Card</td><td>11 Jun 2026</td><td><span class="badge badge-pending">Pending</span></td></tr>
+          <tr><td>TXN-47513</td><td>BRK-4751</td><td>Kunle Adeyemi</td><td>&#8358;680,000</td><td>Bank Transfer</td><td>10 Jun 2026</td><td><span class="badge badge-available">Completed</span></td></tr>
+          <tr><td>TXN-36294</td><td>BRK-3629</td><td>Amara Obi</td><td>&#8358;260,000</td><td>POS</td><td>10 Jun 2026</td><td><span class="badge badge-available">Completed</span></td></tr>
+          <tr><td>TXN-52035</td><td>BRK-5203</td><td>Emeka Nwosu</td><td>&#8358;450,000</td><td>Cash</td><td>09 Jun 2026</td><td><span class="badge badge-available">Completed</span></td></tr>
+          <tr><td>TXN-64816</td><td>BRK-6481</td><td>Zainab Abubakar</td><td>&#8358;240,000</td><td>Card</td><td>09 Jun 2026</td><td><span class="badge badge-available">Completed</span></td></tr>
+          <tr><td>TXN-73627</td><td>BRK-7362</td><td>Chioma Okafor</td><td>&#8358;390,000</td><td>Bank Transfer</td><td>08 Jun 2026</td><td><span class="badge badge-available">Completed</span></td></tr>
+          <tr><td>TXN-89458</td><td>BRK-8945</td><td>Yakubu Suleiman</td><td>&#8358;540,000</td><td>Online</td><td>08 Jun 2026</td><td><span class="badge badge-available">Completed</span></td></tr>
+          <tr><td>TXN-11849</td><td>BRK-1184</td><td>Adaobi Okeke</td><td>&#8358;510,000</td><td>POS</td><td>07 Jun 2026</td><td><span class="badge badge-available">Completed</span></td></tr>
+          <tr><td>TXN-21890</td><td>BRK-2189</td><td>Ibrahim Danjuma</td><td>&#8358;780,000</td><td>Bank Transfer</td><td>07 Jun 2026</td><td><span class="badge badge-pending">Pending</span></td></tr>
+          <tr><td>TXN-88312</td><td>BRK-8831</td><td>Chukwudi Eze</td><td>&#8358;210,000</td><td>Cash</td><td>06 Jun 2026</td><td><span class="badge badge-cancelled">Refunded</span></td></tr>
+          <tr><td>TXN-50123</td><td>BRK-5012</td><td>Nneka Ugwu</td><td>&#8358;560,000</td><td>Card</td><td>06 Jun 2026</td><td><span class="badge badge-available">Completed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="logoutModal" style="display:none">
+  <div class="modal-card">
+    <div class="modal-icon"><i class="ri-logout-circle-line"></i></div>
+    <h3>Are you sure?</h3>
+    <p>You are about to logout from your AURUM Hotels dashboard.</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="cancelLogout">Cancel</button>
+      <a href="../index.html" class="btn-primary" style="background:var(--error);border-color:var(--error)">Logout</a>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>
